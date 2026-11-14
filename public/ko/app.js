@@ -28,7 +28,7 @@ const copy = {
     "solutionsTitle": "Industrial materials.<br>Global trade connections.",
     "solutionsIntro": "We source products from domestic and international manufacturers and supply them through import, export and distribution.",
     "solution1Tag": "MATERIALS",
-    "solution1Title": "Glass, carbon<br>& resins",
+    "solution1Title": "Glass&amp;Carbon<br>Fibers, Resins",
     "solution1Summary": "We source and supply glass fibers, carbon fibers and resins to domestic and international customers.",
     "solution1Item1": "OCF glass fiber chopped strands",
     "solution1Item2": "Carbon fiber chopped strands",
