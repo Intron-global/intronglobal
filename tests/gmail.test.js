@@ -174,6 +174,40 @@ test("외부 출처·동의 누락·발송 제한·연결키 누락은 메일 �
   assert.equal(mock.calls.length, 0);
 });
 
+test("본문을 읽기 전에 요청 속도를 제한한다", async () => {
+  let bodyRead = false;
+  const body = new ReadableStream({ pull() { bodyRead = true; } }, { highWaterMark: 0 });
+  const result = await worker.fetch({
+    url: "https://intronglobal.co.kr/api/contact",
+    method: "POST",
+    headers: new Headers({ Origin: env.ALLOWED_ORIGINS, "Content-Type": "application/json" }),
+    body
+  }, { ...env, CONTACT_RATE_LIMITER: { limit: async () => ({ success: false }) } });
+  assert.equal(result.status, 429);
+  assert.equal(bodyRead, false);
+});
+
+test("길이 헤더가 없는 큰 본문도 끝까지 읽지 않고 거절한다", async () => {
+  let chunksRead = 0;
+  let canceled = false;
+  const body = new ReadableStream({
+    pull(controller) {
+      chunksRead++;
+      controller.enqueue(new Uint8Array(8192));
+    },
+    cancel() { canceled = true; }
+  }, { highWaterMark: 0 });
+  const result = await worker.fetch({
+    url: "https://intronglobal.co.kr/api/contact",
+    method: "POST",
+    headers: new Headers({ Origin: env.ALLOWED_ORIGINS, "Content-Type": "application/json" }),
+    body
+  }, env);
+  assert.equal(result.status, 413);
+  assert.equal(canceled, true);
+  assert.ok(chunksRead < 10);
+});
+
 test('정식 도메인의 CORS 사전 요청만 허용하고 Google이나 메일 발송을 호출하지 않는다', async (t) => {
   const mock = googleMock();
   t.mock.method(globalThis, 'fetch', mock.fetcher);

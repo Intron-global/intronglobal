@@ -33,7 +33,6 @@ test('실제 Workers 실행 환경에서 Google 인증 요청을 구성하며 �
     telemetry: { enabled:false },
     workers: [{
       config: {
-        type:'worker',
         name:'gmail-runtime-check',
         compatibilityDate:'2026-09-10',
         manifest: {
@@ -53,6 +52,55 @@ test('실제 Workers 실행 환경에서 Google 인증 요청을 구성하며 �
     const result = await response.json();
     assert.equal(response.status, 200, JSON.stringify(result));
     assert.deepEqual(result, {ok:true,modes:['manual','manual']});
+  } finally {
+    await runtime.dispose();
+  }
+});
+
+test('실제 Workers 실행 환경에서 길이 헤더 없는 과대 문의 본문을 거절한다', async () => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const entry = `
+    import worker from './src/index.js';
+    export default { fetch(request) {
+      return worker.fetch(request, {
+        ALLOWED_ORIGINS:'https://intronglobal.co.kr',
+        CONTACT_RATE_LIMITER:{limit:async () => ({success:true})}
+      });
+    }};
+  `;
+  const runtime = new Miniflare({
+    telemetry: { enabled:false },
+    workers: [{
+      config: {
+        name:'contact-body-runtime-check',
+        compatibilityDate:'2026-09-10',
+        manifest: {
+          mainModule:'runtime-entry.js',
+          modulesRoot:root,
+          modules: {
+            'runtime-entry.js': {type:'esm',contents:entry},
+            ...Object.fromEntries(['src/index.js','src/gmail.js','src/email.js','src/validation.js'].map(file => [file,{type:'esm',contents:readFileSync(path.join(root,file),'utf8')}]))
+          }
+        }
+      },
+      dev: {rootPath:root}
+    }]
+  });
+  try {
+    const body = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new Uint8Array(20 * 1024));
+        controller.close();
+      }
+    });
+    const response = await runtime.dispatchFetch('http://localhost/api/contact', {
+      method:'POST',
+      headers:{Origin:'https://intronglobal.co.kr','Content-Type':'application/json'},
+      body,
+      duplex:'half'
+    });
+    assert.equal(response.status, 413);
+    assert.deepEqual(await response.json(), {ok:false,code:'BODY_TOO_LARGE'});
   } finally {
     await runtime.dispose();
   }
