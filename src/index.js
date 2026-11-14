@@ -63,6 +63,28 @@ async function verifyTurnstile(secret, token, ip, allowedHostnames) {
     && allowedHostnames.has(result.hostname);
 }
 
+async function readLimitedBody(request) {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let bytesRead = 0;
+  let text = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) return text + decoder.decode();
+      bytesRead += value.byteLength;
+      if (bytesRead > MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => {});
+        return null;
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 async function handleContact(request, env) {
   if (!isAllowedOrigin(request, env)) return response(403, { ok: false, code: "ORIGIN_NOT_ALLOWED" });
   if (!request.headers.get("Content-Type")?.toLowerCase().startsWith("application/json")) {
@@ -72,10 +94,14 @@ async function handleContact(request, env) {
   const contentLength = Number(request.headers.get("Content-Length") || 0);
   if (contentLength > MAX_BODY_BYTES) return response(413, { ok: false, code: "BODY_TOO_LARGE" });
 
-  const rawBody = await request.text();
-  if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
-    return response(413, { ok: false, code: "BODY_TOO_LARGE" });
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const rateLimit = await env.CONTACT_RATE_LIMITER.limit({ key: ip });
+  if (!rateLimit.success) {
+    return response(429, { ok: false, code: "RATE_LIMITED" }, { "Retry-After": "60" });
   }
+
+  const rawBody = await readLimitedBody(request);
+  if (rawBody === null) return response(413, { ok: false, code: "BODY_TOO_LARGE" });
 
   let input;
   try {
@@ -90,12 +116,6 @@ async function handleContact(request, env) {
 
   const validated = validateContactPayload(input);
   if (!validated.ok) return response(400, { ok: false, code: validated.code });
-
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const rateLimit = await env.CONTACT_RATE_LIMITER.limit({ key: ip });
-  if (!rateLimit.success) {
-    return response(429, { ok: false, code: "RATE_LIMITED" }, { "Retry-After": "60" });
-  }
 
   if (!env.TURNSTILE_SECRET || !isGmailConfigured(env)) {
     return response(503, { ok: false, code: "SERVICE_NOT_CONFIGURED" });
