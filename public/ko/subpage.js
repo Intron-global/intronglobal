@@ -203,7 +203,7 @@ function nav(d) {
 }
 
 function footer(d) {
-  const footerCta = page === 'contact' ? '' : `<div class="footer-top"><div><p class="eyebrow light">${d.footerEyebrow}</p><h2>${d.footerTitle}</h2></div><a class="button button-primary" href="contact.html">${d.footerButton} <span>↗</span></a></div>`;
+  const footerCta = page === 'about' ? `<div class="footer-top"><div><p class="eyebrow light">${d.footerEyebrow}</p><h2>${d.footerTitle}</h2></div><a class="button button-primary" href="contact.html">${d.footerButton} <span>↗</span></a></div>` : '';
   return `<footer class="footer footer-rich" id="footer-contact">${footerCta}<div class="footer-bottom"><a class="brand footer-brand" href="index.html"><img class="brand-logo brand-logo-light" src="assets/intron-logo-white.png" alt="INTRON logo"><span class="brand-wordmark"><b>INTRON</b><small>GLOBAL</small></span></a><div class="footer-company"><strong>INTRON GLOBAL CO., LTD.</strong><br>${d.footerBusiness}<br>${d.footerAddress}</div><div class="footer-contact"><br>© ${new Date().getFullYear()} INTRON GLOBAL CO., LTD.</div><a href="#top" class="to-top">${d.toTop}</a></div></footer>`;
 }
 
