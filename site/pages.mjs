@@ -33,8 +33,10 @@ function footer(copy, page, base, legacy) {
     <a class="button button-primary" href="contact.html">${copy.footerButton}</a></div>` : '';
   return `<footer class="footer footer-rich" id="footer-contact">${cta}
     <div class="footer-bottom">${brand(copy, home, base, true)}
-      <div class="footer-company"><strong>INTRON GLOBAL CO., LTD.</strong><br>${copy.footerBusiness}<br>${copy.footerAddress}</div>
-      <div class="footer-contact">${legacy ? '<a href="mailto:intron1101@gmail.com">intron1101@gmail.com</a><br>FAX. 0504-423-5748' : ''}<br>© <span id="year"></span> INTRON GLOBAL CO., LTD.</div>
+      <div class="footer-company"><strong>INTRON GLOBAL CO., LTD.</strong><br>${copy.footerBusiness}<br>${copy.footerAddress}
+        <small class="footer-copyright">© <span id="year"></span> INTRON GLOBAL CO., LTD.</small>
+      </div>
+      ${legacy ? '<div class="footer-contact"><a href="mailto:intron1101@gmail.com">intron1101@gmail.com</a><br>FAX. 0504-423-5748</div>' : ''}
       <a href="#top" class="to-top">${copy.toTop}</a>
     </div>
   </footer>`;

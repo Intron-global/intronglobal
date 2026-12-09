@@ -287,8 +287,9 @@ html:lang(ko) .sub-closing h2, html:lang(ko) .about-statement h2 { line-height: 
 .footer-rich .button-primary:hover { background: #ffffff0d; }
 .footer-rich .footer-bottom { min-height: 180px; grid-template-columns: .9fr 1.6fr 1.2fr auto; gap: 28px; font: 400 clamp(12px, .7vw, 16px)/1.9 var(--font); }
 .footer-rich .footer-company strong { display: inline-block; margin-bottom: 7px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: #e4ecee; }
+.footer-copyright { display: block; margin-top: 3px; font-size: 10px; }
 .footer-rich .brand-logo { width: 36px; height: 36px; }
-.footer .to-top { font: 500 10px var(--font); color: #b9cbd0; letter-spacing: .04em; }
+.footer .to-top { grid-column: -2; font: 500 10px var(--font); color: #b9cbd0; letter-spacing: .04em; }
 .footer-rich .footer-contact { font-size: 10px; }
 
 /* Interior pages use the same type scale and restrained surfaces. */
