@@ -49,16 +49,16 @@
       company: '회사명', companyHint: '회사명을 입력해 주세요',
       name: '담당자 성함', nameHint: '성함을 입력해 주세요',
       email: '이메일', message: '문의 내용', messageHint: '필요한 제품, 수량, 수출입·유통 관련 문의를 적어 주세요',
-      notice: '입력하신 정보는 문의에 답변드리는 데 사용합니다. <a href="/mail-privacy.html" target="_blank" rel="noopener">개인정보 안내</a>',
-      consent: '문의 답변을 위해 회사명, 이름, 이메일, 문의 내용을 처리하는 데 동의합니다.',
+      notice: '개인정보 수집·이용 안내',
+      consent: '문의 접수와 답변을 위한 개인정보 수집·이용에 동의합니다.',
       send: '문의 보내기 <span>↗</span>', sending: '전송 중...',
       success: '문의가 정상적으로 접수되었습니다.', setup: '문의 서비스를 준비하고 있습니다. 이메일로 문의해 주세요.'
     } : {
       company: 'COMPANY', companyHint: 'Your company',
       name: 'NAME', nameHint: 'Your name',
       email: 'EMAIL', message: 'MESSAGE', messageHint: 'Tell us about your product sourcing, quantity, import, export or distribution inquiry',
-      notice: 'We process the submitted information to respond to your inquiry. <a href="/mail-privacy.html" target="_blank" rel="noopener" lang="ko">Privacy notice (Korean)</a>',
-      consent: 'I agree to the processing of my company, name, email and message for an inquiry response.',
+      notice: 'Inquiry privacy notice',
+      consent: 'I agree to INTRON GLOBAL using my information to handle my inquiry and reply to me.',
       send: 'Send inquiry <span>↗</span>', sending: 'Sending...',
       success: 'Your inquiry has been sent.', setup: 'The inquiry service is being configured. Please contact us by email.'
     };
@@ -66,7 +66,7 @@
     const target = document.querySelector('.contact-page');
     if (!target) return;
 
-    target.innerHTML = `<form class="form inquiry-form"><div class="field"><label>${copy.company}</label><input name="company" required minlength="2" maxlength="100" autocomplete="organization" placeholder="${copy.companyHint}"></div><div class="field"><label>${copy.name}</label><input name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="${copy.nameHint}"></div><div class="field full"><label>${copy.email}</label><input name="email" required type="email" maxlength="254" autocomplete="email" placeholder="email@company.com"></div><div class="field full"><label>${copy.message}</label><textarea name="message" required minlength="20" maxlength="5000" placeholder="${copy.messageHint}"></textarea></div><input class="honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="consent-field"><input name="privacyConsent" type="checkbox" required><span>${copy.consent}</span></label><div class="turnstile-field" aria-label="${ko ? '자동입력 방지 확인' : 'Robot verification'}"></div><p class="notice">${copy.notice}</p><p class="form-status" role="status" aria-live="polite"></p><button class="button button-primary" type="submit">${copy.send}</button></form>`;
+    target.innerHTML = `<form class="form inquiry-form"><div class="field"><label>${copy.company}</label><input name="company" required minlength="2" maxlength="100" autocomplete="organization" placeholder="${copy.companyHint}"></div><div class="field"><label>${copy.name}</label><input name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="${copy.nameHint}"></div><div class="field full"><label>${copy.email}</label><input name="email" required type="email" maxlength="254" autocomplete="email" placeholder="email@company.com"></div><div class="field full"><label>${copy.message}</label><textarea name="message" required minlength="20" maxlength="5000" placeholder="${copy.messageHint}"></textarea></div><input class="honeypot" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="notice"><a href="${target.dataset.privacyHref}" target="_blank" rel="noopener">${copy.notice}</a></p><label class="consent-field"><input name="privacyConsent" type="checkbox" required><span>${copy.consent}</span></label><div class="turnstile-field" aria-label="${ko ? '자동입력 방지 확인' : 'Robot verification'}"></div><p class="form-status" role="status" aria-live="polite"></p><button class="button button-primary" type="submit">${copy.send}</button></form>`;
 
     const form = target.querySelector('.inquiry-form');
     const button = form.querySelector('button[type="submit"]');

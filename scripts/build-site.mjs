@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderPage } from '../site/pages.mjs';
+import { renderInquiryPrivacy, renderPage } from '../site/pages.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
@@ -10,6 +10,7 @@ const homeTemplate = await readFile(path.join(root, 'site/home.html'), 'utf8');
 const content = JSON.parse(await readFile(path.join(root, 'site/content.json'), 'utf8'));
 const pages = new Map();
 for (const lang of ['en', 'ko']) {
+  pages.set(`${lang}/privacy.html`, renderInquiryPrivacy(lang, content[lang]));
   for (const page of ['index', 'about', 'materials', 'contact']) {
     const options = { page, lang, copy: content[lang], homeTemplate };
     pages.set(`${lang}/${page}.html`, renderPage(options));

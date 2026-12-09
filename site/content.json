@@ -1,5 +1,100 @@
 {
   "en": {
+    "inquiryPrivacy": {
+      "title": "Privacy notice for the inquiry form",
+      "intro": "INTRON GLOBAL accepts inquiries about product sourcing, imports, exports and distribution through this website. This notice explains what happens to your information from the time you open the form until our team receives and responds to your inquiry.",
+      "contents": "In this notice",
+      "contactLabel": "Contact for privacy questions and requests",
+      "sections": [
+        {
+          "id": "collection",
+          "title": "Information you enter and why we need it",
+          "paragraphs": [
+            "All four fields below are required to submit the form. They appear together in the email our team receives."
+          ],
+          "items": [
+            [
+              "Company name",
+              "We use your company name to identify the business making the inquiry and distinguish it from other businesses. It appears in the subject line and body of the inquiry email."
+            ],
+            [
+              "Contact name",
+              "We use your name to identify and address the person handling the inquiry. Please enter the name of the person we should contact."
+            ],
+            [
+              "Email address",
+              "We use this address to ask follow-up questions about details such as specifications or quantities and to send our reply. Please check the spelling and domain before submitting."
+            ],
+            [
+              "Message",
+              "We review the details you choose to share, such as the product, intended use, estimated quantity or trading terms. Please leave out unrelated information such as government identification numbers, banking passwords or another person’s contact details."
+            ]
+          ]
+        },
+        {
+          "id": "verification",
+          "title": "Information used to prevent spam",
+          "paragraphs": [
+            "When you open the inquiry page, Cloudflare Turnstile checks for automated activity. Cloudflare processes signals such as your IP address, technical information about your browser and connection, and the site requesting the check. This check begins before you submit the form.",
+            "On submission, our server uses your IP address to limit repeated requests and verifies the result of the automated check. It also checks your consent selection and a request identifier. Your IP address and the verification token are not included in the body of the inquiry email our team receives."
+          ]
+        },
+        {
+          "id": "delivery",
+          "title": "How your inquiry reaches us",
+          "paragraphs": [
+            "When you select Send inquiry, the form sends your company name, contact name, email address and message to the service that handles inquiries. The service checks the required fields, your consent and the verification result before delivering the inquiry to our business mailbox.",
+            "Our team reviews the message and replies to the email address you entered. If verification expires or fails, you can retry it on the form. If you still cannot submit your inquiry, you can contact us at the business email address below."
+          ]
+        },
+        {
+          "id": "providers",
+          "title": "Services involved and what they handle",
+          "paragraphs": [
+            "The following services help us display the website, process the form and receive your message."
+          ],
+          "items": [
+            [
+              "GitHub Pages · Website hosting",
+              "GitHub Pages serves pages, images and other static files on our main website. When you submit the form, the form sends its contents to the inquiry service on Cloudflare."
+            ],
+            [
+              "Cloudflare · Form processing and spam prevention",
+              "Cloudflare Workers receives and validates your submission and requests email delivery. Turnstile handles the automated verification that starts in your browser."
+            ],
+            [
+              "Google Gmail · Email delivery and storage",
+              "Gmail delivers the four fields you entered to INTRON GLOBAL’s business account and stores the resulting email. You do not need to sign in to Google or grant access to your own mailbox."
+            ]
+          ],
+          "linkLabel": "Providers’ privacy notices"
+        },
+        {
+          "id": "storage",
+          "title": "Where your inquiry is kept",
+          "paragraphs": [
+            "Your company name, contact name, email address and message are kept in the incoming and sent mail of INTRON GLOBAL’s business Gmail account. The website does not maintain a separate inquiry database or a public inquiry board.",
+            "Our inquiry application records the status and type of email delivery errors for troubleshooting. These error records do not include your message text. The hosting, verification and email providers describe their own service records in their respective privacy notices."
+          ]
+        },
+        {
+          "id": "consent",
+          "title": "Your choice and how to contact us directly",
+          "paragraphs": [
+            "You may decline consent. If you decline or leave a required field blank, you cannot submit the form. You can still browse our company and product information.",
+            "You can also email us directly. If you do, your sender address and the information you include in that email will reach our business mailbox."
+          ]
+        },
+        {
+          "id": "requests",
+          "title": "Requests about your information",
+          "paragraphs": [
+            "To request access to, correction or deletion of personal information in your inquiry, to ask us to stop processing it, or to withdraw your consent, please contact us at the email address below.",
+            "Writing from the address you originally used and including your company name, the approximate inquiry date and what you would like us to do will help us locate your email. For example, if you entered the wrong reply address, tell us which address you entered and which to use. You do not need to attach an identity document or reproduce the entire inquiry in your initial request."
+          ]
+        }
+      ]
+    },
     "navAbout": "About",
     "navSolutions": "Products",
     "navNetwork": "Network",
@@ -171,6 +266,101 @@
     }
   },
   "ko": {
+    "inquiryPrivacy": {
+      "title": "문의 양식 개인정보 수집·이용 안내",
+      "intro": "인트론글로벌은 홈페이지에서 제품 소싱, 수출입 및 유통에 관한 문의를 받습니다. 이 안내문은 문의 양식을 열었을 때부터 담당자가 문의를 받아 답변할 때까지 어떤 정보를 처리하는지 설명합니다.",
+      "contents": "안내 목차",
+      "contactLabel": "개인정보 문의 및 권리 행사",
+      "sections": [
+        {
+          "id": "collection",
+          "title": "직접 입력하는 정보와 이용 목적",
+          "paragraphs": [
+            "양식으로 문의를 보내려면 다음 네 항목을 입력해야 합니다. 담당자는 문의 메일에서 이 정보를 함께 확인합니다."
+          ],
+          "items": [
+            [
+              "회사명",
+              "어느 회사의 거래 문의인지 확인하고 같은 회사의 다른 문의와 구분합니다. 회사명은 담당자가 받는 메일의 제목과 본문에 표시됩니다."
+            ],
+            [
+              "담당자 이름",
+              "문의하신 분을 확인하고 답변할 때 사용합니다. 업무상 연락을 받을 담당자의 이름을 입력해 주세요."
+            ],
+            [
+              "이메일 주소",
+              "제품 사양이나 수량을 확인하고 문의에 답변할 때 사용합니다. 입력한 주소가 답장받을 주소가 되므로 철자와 도메인을 확인해 주세요."
+            ],
+            [
+              "문의 내용",
+              "필요한 제품, 용도, 예상 수량, 거래 조건 등 직접 적어 주신 내용을 검토해 답변합니다. 주민등록번호, 계좌 비밀번호, 다른 사람의 연락처 등 상담과 무관한 정보는 입력하지 마세요."
+            ]
+          ]
+        },
+        {
+          "id": "verification",
+          "title": "스팸 방지 과정에서 처리하는 정보",
+          "paragraphs": [
+            "문의 페이지를 열면 Cloudflare Turnstile이 자동 제출 여부를 확인합니다. 이 과정에서 Cloudflare는 접속 IP 주소, 브라우저와 연결에 관한 기술 정보, 확인을 요청한 사이트 주소 등을 처리합니다. 이 확인은 문의를 보내기 전에도 시작됩니다.",
+            "양식을 제출하면 서버는 접속 IP 주소로 반복 요청을 제한하고 자동입력 방지 확인값을 검증합니다. 동의 여부와 요청 식별값도 함께 확인합니다. 접속 IP 주소와 자동입력 방지 확인값은 담당자가 받는 문의 메일의 본문에 포함되지 않습니다."
+          ]
+        },
+        {
+          "id": "delivery",
+          "title": "문의 접수와 답변 절차",
+          "paragraphs": [
+            "보내기 버튼을 누르면 회사명, 이름, 이메일 주소, 문의 내용이 문의 처리 서버로 전송됩니다. 서버는 필수 항목, 동의 여부, 자동입력 방지 확인 결과를 검사한 뒤 인트론글로벌의 업무용 메일함으로 문의를 전달합니다.",
+            "담당자는 접수된 내용을 검토하고 입력하신 이메일 주소로 답변합니다. 자동입력 방지 확인이 만료되거나 실패했다면 양식에서 다시 확인할 수 있습니다. 계속 제출하기 어려우면 아래 업무용 이메일로 문의해 주세요."
+          ]
+        },
+        {
+          "id": "providers",
+          "title": "외부 서비스가 처리하는 정보",
+          "paragraphs": [
+            "문의 페이지를 보여 주는 서비스와 제출한 문의를 전달하는 서비스의 역할은 다음과 같습니다."
+          ],
+          "items": [
+            [
+              "GitHub Pages · 홈페이지 제공",
+              "정식 홈페이지의 페이지와 이미지 등 정적 파일을 제공합니다. 보내기 버튼을 누르면 양식 내용은 Cloudflare의 문의 처리 서버로 전송됩니다."
+            ],
+            [
+              "Cloudflare · 양식 접수와 스팸 방지",
+              "Workers는 제출한 문의를 받아 검증하고 메일 발송을 요청합니다. Turnstile은 브라우저에서 시작한 자동입력 방지 확인을 처리합니다."
+            ],
+            [
+              "Google Gmail · 문의 메일 발송 및 보관",
+              "양식에 입력한 네 항목을 담은 메일을 인트론글로벌 업무용 계정으로 전달하고 보관합니다. 문의를 보내는 고객에게 Google 계정 로그인이나 개인 메일함 접근 권한을 요청하지 않습니다."
+            ]
+          ],
+          "linkLabel": "서비스별 개인정보 안내"
+        },
+        {
+          "id": "storage",
+          "title": "문의 내역의 보관",
+          "paragraphs": [
+            "회사명, 담당자 이름, 이메일 주소와 문의 내용은 인트론글로벌 업무용 Gmail 계정의 수신·발신 메일에 보관됩니다. 홈페이지에 별도의 문의 게시판이나 문의 내역 데이터베이스를 운영하지 않습니다.",
+            "인트론글로벌의 문의 처리 프로그램은 메일 전송 오류를 확인하기 위한 상태와 오류 유형을 기록합니다. 이 오류 기록에는 문의 본문을 넣지 않습니다. 웹 호스팅, 스팸 방지 및 메일 서비스 자체의 운영 기록에는 각 서비스의 개인정보처리방침이 적용됩니다."
+          ]
+        },
+        {
+          "id": "consent",
+          "title": "동의 여부와 다른 문의 방법",
+          "paragraphs": [
+            "개인정보 수집·이용에 동의할지는 직접 선택할 수 있습니다. 동의하지 않거나 필수 항목을 입력하지 않으면 이 양식으로 문의를 제출할 수 없습니다. 회사 소개와 제품 정보는 계속 열람할 수 있습니다.",
+            "이메일로 직접 문의하실 수도 있습니다. 이 경우 보내는 분의 이메일 주소와 메일에 기재한 내용이 업무용 메일함으로 전달됩니다."
+          ]
+        },
+        {
+          "id": "requests",
+          "title": "내 정보에 관한 요청과 연락처",
+          "paragraphs": [
+            "본인의 문의에 포함된 개인정보에 대해 열람, 정정, 삭제 또는 처리정지를 요청하거나 수집·이용 동의를 철회하고 싶으시면 아래 이메일로 연락해 주세요.",
+            "문의할 때 사용한 이메일 주소에서 회사명, 대략적인 문의 날짜와 요청 사항을 알려 주시면 해당 메일을 찾는 데 도움이 됩니다. 예를 들어 답장 주소를 잘못 적었다면 기존 주소와 정정할 주소를 적어 주세요. 최초 요청에 신분증 사본이나 문의 내용 전체를 첨부하실 필요는 없습니다."
+          ]
+        }
+      ]
+    },
     "navAbout": "회사소개",
     "navSolutions": "취급품목",
     "navNetwork": "글로벌 네트워크",

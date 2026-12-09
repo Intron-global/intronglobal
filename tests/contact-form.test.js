@@ -18,7 +18,7 @@ async function formFixture() {
   form.elements.privacyConsent = { checked: true };
   form.querySelector = selector => ({ 'button[type="submit"]': button, '.form-status': status, '.turnstile-field': widget })[selector];
   form.reset = () => { form.resetCount = (form.resetCount || 0) + 1; };
-  const target = { querySelector: () => form };
+  const target = { dataset: { privacyHref: '../ko/privacy.html' }, querySelector: () => form };
   const state = { token: '', calls: 0, resets: 0, response: { ok: true, json: async () => ({ ok: true }) } };
   const turnstile = {
     render(_element, options) { state.options = options; return 1; },

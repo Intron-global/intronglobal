@@ -62,15 +62,59 @@ function materials(copy) {
     <a class="button button-primary" href="contact.html">${copy.footerButton}</a></section>`;
 }
 
-function contact(copy) {
+function contact(copy, base, lang) {
   const d = copy.contact;
   const cards = d.cards.map(([label, value], i) => `<article><span>${label}</span>
     ${i === 0 ? `<a href="mailto:${value}">${value}</a>` : `<p>${value}</p>`}</article>`).join('\n');
-  return `<section class="sub-content contact-page"><p class="contact-helper">${d.helper}</p>
+  return `<section class="sub-content contact-page" data-privacy-href="${base}${lang}/privacy.html"><p class="contact-helper">${d.helper}</p>
     <div class="contact-page-cards">${cards}</div><a class="button button-primary" href="mailto:${d.cards[0][1]}">${d.button}</a></section>`;
 }
 
 const subpages = { about, materials, contact };
+
+export function renderInquiryPrivacy(lang, copy) {
+  const notice = copy.inquiryPrivacy;
+  const email = copy.contact.cards[0][1];
+  const otherLang = lang === 'ko' ? 'en' : 'ko';
+  const sections = notice.sections.map(section => {
+    const items = section.items?.map(([term, detail]) => `<dt>${term}</dt><dd>${detail}</dd>`).join('\n');
+    const providers = section.id === 'providers' ? `<p>${section.linkLabel}</p>
+      <ul class="provider-links">
+        <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a></li>
+        <li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></li>
+        <li><a href="https://www.cloudflare.com/turnstile-privacy-policy/">Cloudflare Turnstile</a></li>
+        <li><a href="https://policies.google.com/privacy?hl=${lang}">Google Gmail</a></li>
+      </ul>` : '';
+    return `<section aria-labelledby="${section.id}">
+      <h2 id="${section.id}">${section.title}</h2>
+      ${section.paragraphs.map(text => `<p>${text}</p>`).join('\n')}
+      ${items ? `<dl>${items}</dl>` : ''}
+      ${providers}
+      ${section.id === 'requests' ? `<p class="note">${notice.contactLabel}<br><a href="mailto:${email}">${email}</a></p>` : ''}
+    </section>`;
+  });
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${notice.title} | INTRON GLOBAL</title>
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../mail-service.css">
+</head>
+<body><main class="inquiry-privacy">
+  <nav><a href="contact.html">← ${copy.navContact}</a>
+    <a href="../${otherLang}/privacy.html" hreflang="${otherLang}" lang="${otherLang}">${otherLang === 'en' ? 'English' : '한국어'}</a></nav>
+  <h1>${notice.title}</h1>
+  <p>${notice.intro}</p>
+  <nav class="notice-contents" aria-label="${notice.contents}">
+    <strong>${notice.contents}</strong>
+    <ol>${notice.sections.map(s => `<li><a href="#${s.id}">${s.title}</a></li>`).join('\n')}</ol>
+  </nav>
+  ${sections.join('\n')}
+</main></body>
+</html>\n`;
+}
 
 export function renderPage({ page, lang, copy, homeTemplate, legacy = false }) {
   const home = page === 'index';
@@ -84,7 +128,7 @@ export function renderPage({ page, lang, copy, homeTemplate, legacy = false }) {
   }) : `<section class="sub-hero"><div><p class="eyebrow light">${copy[page].label}</p>
     <h1>${copy[page].title}</h1><p>${copy[page].intro}</p></div>
     ${legacy ? `<span class="sub-page-index">0${number}</span>` : ''}</section>
-    ${subpages[page](copy)}`;
+    ${subpages[page](copy, base, lang)}`;
   return `<!doctype html>
 <html lang="${lang}"${legacy ? '' : ' class="localized"'}>
 <head>
