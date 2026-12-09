@@ -240,6 +240,38 @@ html:lang(ko) .sub-closing h2, html:lang(ko) .about-statement h2 { line-height: 
   height: 100%;
   mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
 }
+.network-routes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #4c8589;
+  stroke-width: .9;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .routes-ready .network-routes path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .routes-ready.visible .network-routes path {
+    animation: draw-trade-route 1.4s cubic-bezier(.3, .05, .28, 1) .1s both;
+  }
+  .routes-ready.visible .network-routes path:nth-child(2) { animation-duration: 1.7s; animation-delay: .24s; }
+  .routes-ready.visible .network-routes path:nth-child(3) { animation-duration: 2s; animation-delay: .38s; }
+  .routes-ready.visible .kr i::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 1px solid #467c7f;
+    border-radius: 50%;
+    animation: korea-departure 1s ease-out both;
+  }
+}
+@keyframes draw-trade-route { to { stroke-dashoffset: 0; } }
+@keyframes korea-departure {
+  from { opacity: .8; transform: scale(.8); }
+  to { opacity: 0; transform: scale(2.4); }
+}
 .generated-map .map-plot .map-pin {
   position: absolute;
   left: calc((var(--x) - 708) * 100% / 665);
@@ -487,6 +519,7 @@ html:lang(en) :is(.portfolio-card li, .solution-card li, .heading-side) { text-w
   .product-content > p:not(.eyebrow) { font-size: 15px; }
   .network { padding-top: 38px; }
   .world-map.generated-map { aspect-ratio: 1.95; margin: 22px 0; }
+  .network-routes { stroke-width: 2; }
   .map-plot .map-pin i { width: 8px; height: 8px; }
   .map-plot .eu b { right: auto; left: -7px; bottom: 13px; transform: translateX(-50%); }
   .market-list { gap: 20px; }

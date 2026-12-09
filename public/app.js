@@ -28,10 +28,17 @@ document.getElementById('year').textContent = new Date().getFullYear();
 if (document.body.dataset.page === 'index') {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
     }
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(node => observer.observe(node));
+  const map = document.querySelector('.generated-map');
+  if (map && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    map.classList.add('routes-ready');
+    observer.observe(map);
+  }
 }
 
 if (document.body.dataset.page === 'contact') {
