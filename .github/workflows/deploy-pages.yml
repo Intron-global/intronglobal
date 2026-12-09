@@ -32,14 +32,14 @@ jobs:
         run: npm ci
       - name: Validate site and contact API
         run: npm test
-      - name: Version public assets
+      - name: Build static site
         run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public
+          path: ./dist
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

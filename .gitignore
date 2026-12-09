@@ -8,3 +8,4 @@ coverage/
 !.env.example
 client_secret*.json
 gmail-client*.json
+dist/
