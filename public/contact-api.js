@@ -30,7 +30,11 @@
   }
 
   function messageFor(code, locale) {
+    const contactDirectly = ['지금은 문의를 접수할 수 없습니다. 잠시 후 다시 시도하거나 이메일로 문의해 주세요.', 'We cannot accept inquiries right now. Please try again later or contact us by email.'];
     const messages = {
+      DELIVERY_LIMIT_REACHED: contactDirectly,
+      DELIVERY_BUDGET_UNAVAILABLE: contactDirectly,
+      CHALLENGE_UNAVAILABLE: ['자동입력 방지 서비스에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.', 'Verification is temporarily unavailable. Please try again later.'],
       RATE_LIMITED: ['요청이 너무 많습니다. 1분 후 다시 시도해 주세요.', 'Too many requests. Please try again in one minute.'],
       CHALLENGE_FAILED: ['자동입력 방지 확인을 완료하지 못했습니다. 다시 시도해 주세요.', 'Verification failed. Please try again.'],
       SERVICE_NOT_CONFIGURED: ['문의 서비스를 준비하고 있습니다. 이메일로 문의해 주세요.', 'The inquiry service is being configured. Please contact us by email.'],
@@ -44,6 +48,8 @@
   }
 
   function render(locale) {
+    // GitHub Pages cannot enforce frame-ancestors. Never mount the form in a frame.
+    if (window.self !== window.top) return;
     const ko = locale === 'ko';
     const copy = ko ? {
       company: '회사명', companyHint: '회사명을 입력해 주세요',
@@ -82,7 +88,9 @@
     retryButton.hidden = true;
     form.querySelector('.turnstile-field').after(challengeStatus, retryButton);
     const siteKey = document.querySelector('meta[name="turnstile-site-key"]')?.content.trim() || '';
-    const apiEndpoint = document.querySelector('meta[name="contact-api-endpoint"]')?.content.trim() || '/api/contact';
+    const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(window.location?.hostname);
+    const apiEndpoint = localPreview ? '/api/contact'
+      : document.querySelector('meta[name="contact-api-endpoint"]')?.content.trim() || '/api/contact';
     let widgetId = null;
     let challengeReady = false;
     let sending = false;

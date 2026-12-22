@@ -16,10 +16,13 @@
     ]
   },
   "vars": {
-    "ALLOWED_ORIGINS": "https://www.intronglobal.co.kr,https://intronglobal.co.kr,https://intronglobal.dlwnsdn0825.workers.dev,http://localhost:8787,http://127.0.0.1:8787",
+    "ALLOWED_ORIGINS": "https://www.intronglobal.co.kr,https://intronglobal.co.kr,https://intronglobal.dlwnsdn0825.workers.dev",
     "ALLOWED_HOSTNAMES": "www.intronglobal.co.kr,intronglobal.co.kr,intronglobal.dlwnsdn0825.workers.dev",
     "CONTACT_TO_EMAIL": "intron1101@gmail.com",
-    "GMAIL_ACCOUNT_EMAIL": "intron1101@gmail.com"
+    "GMAIL_ACCOUNT_EMAIL": "intron1101@gmail.com",
+    "CONTACT_DELIVERY_ENABLED": "true",
+    "CONTACT_BUDGET_MINUTE_LIMIT": "10",
+    "CONTACT_BUDGET_DAY_LIMIT": "100"
   },
   "secrets": {
     "required": [
@@ -38,6 +41,14 @@
         "period": 60
       }
     }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "CONTACT_DELIVERY_BUDGET", "class_name": "ContactDeliveryBudget" }
+    ]
+  },
+  "migrations": [
+    { "tag": "contact-delivery-budget-v1", "new_sqlite_classes": ["ContactDeliveryBudget"] }
   ],
   "observability": {
     "enabled": true

@@ -6,6 +6,37 @@ import { renderInquiryPrivacy, renderPage } from '../site/pages.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
+const headers = await readFile(path.join(root, 'public/_headers'), 'utf8');
+const defaultHeaders = new Map();
+let defaultRule = false;
+for (const line of headers.split(/\r?\n/)) {
+  if (!line.trim() || line.trimStart().startsWith('#')) continue;
+  if (!/^\s/.test(line)) {
+    defaultRule = line.trim() === '/*';
+    continue;
+  }
+  const header = line.trim().match(/^([^:]+):\s*(.+)$/);
+  if (defaultRule && header) defaultHeaders.set(header[1].toLowerCase(), header[2]);
+}
+const csp = defaultHeaders.get('content-security-policy');
+const referrerPolicy = defaultHeaders.get('referrer-policy');
+if (!csp || !referrerPolicy) throw new Error('The default _headers rule must define CSP and Referrer-Policy.');
+
+// These directives need response headers or do not work in a meta policy.
+// Keep HTTPS upgrades in the response header so HTTP localhost previews work.
+const headerOnlyDirectives = new Set(['frame-ancestors', 'sandbox', 'report-uri', 'report-to', 'upgrade-insecure-requests']);
+const metaCsp = csp.split(';').map(value => value.trim()).filter(value =>
+  value && !headerOnlyDirectives.has(value.split(/\s/, 1)[0].toLowerCase())).join('; ');
+const escapeAttribute = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const securityMeta = `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(metaCsp)}">\n  <meta name="referrer" content="${escapeAttribute(referrerPolicy)}">`;
+
+function protectHtml(html, file) {
+  const opening = html.match(/<head\b[^>]*>\s*(?:<meta\b[^>]*\bcharset\s*=\s*[^>]+>\s*)?/i);
+  if (!opening) throw new Error(`Missing HTML head: ${file}`);
+  const guard = path.posix.relative(path.posix.dirname(file), 'frame-guard.js');
+  return html.replace(opening[0], `${opening[0]}${securityMeta}\n  <script src="${guard}"></script>\n  `);
+}
+
 const homeTemplate = await readFile(path.join(root, 'site/home.html'), 'utf8');
 const content = JSON.parse(await readFile(path.join(root, 'site/content.json'), 'utf8'));
 const pages = new Map();
@@ -23,15 +54,22 @@ for (const lang of ['en', 'ko']) {
 // Only the generated dist directory is published.
 await rm(output, { recursive: true, force: true });
 await cp(path.join(root, 'public'), output, { recursive: true });
-for (const file of await readdir(output)) {
-  if (file.endsWith('.html')) pages.set(file, await readFile(path.join(output, file), 'utf8'));
+async function collectStaticPages(directory = output) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) await collectStaticPages(file);
+    else if (entry.isFile() && entry.name.endsWith('.html')) {
+      pages.set(path.relative(output, file).split(path.sep).join('/'), await readFile(file, 'utf8'));
+    }
+  }
 }
+await collectStaticPages();
 
 const hashes = new Map();
 for (const [file, html] of pages) {
   const directory = path.dirname(path.join(output, file));
-  let versioned = html;
-  for (const [attribute, name, url] of html.matchAll(/\b(href|src)="([^"]+?\.(?:css|js))(?:\?[^"]*)?"/g)) {
+  let versioned = protectHtml(html, file);
+  for (const [attribute, name, url] of versioned.matchAll(/\b(href|src)="([^"]+?\.(?:css|js))(?:\?[^"]*)?"/g)) {
     if (/^(?:[a-z]+:|\/\/)/i.test(url)) continue;
     const asset = url.startsWith('/') ? path.join(output, url) : path.resolve(directory, url);
     if (path.relative(output, asset).startsWith('..')) throw new Error(`Invalid asset path: ${url}`);

@@ -1,3 +1,6 @@
+# Use test credentials only. Never enable Gmail delivery for local previews.
+ALLOWED_ORIGINS=http://localhost:8787,http://127.0.0.1:8787
+CONTACT_DELIVERY_ENABLED=false
 TURNSTILE_SECRET=replace_with_turnstile_test_secret
 GMAIL_CLIENT_ID=replace_with_google_oauth_client_id
 GMAIL_CLIENT_SECRET=replace_with_google_oauth_client_secret

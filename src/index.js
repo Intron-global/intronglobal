@@ -1,7 +1,39 @@
 import { GmailDeliveryError, isGmailConfigured, sendGmail } from "./gmail.js";
 import { splitCsv, validateContactPayload } from "./validation.js";
+import { deliveryBudgetLimits } from "./delivery-budget.js";
+
+export { ContactDeliveryBudget } from "./delivery-budget.js";
 
 const MAX_BODY_BYTES = 16 * 1024;
+const TURNSTILE_TIMEOUT_MS = 5000;
+const DELIVERY_BUDGET_TIMEOUT_MS = 5000;
+
+class ContactDependencyError extends Error {
+  constructor(code) {
+    super(code);
+    this.code = code;
+  }
+}
+
+async function withDeadline(operation, timeoutMs, code) {
+  const controller = new AbortController();
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new ContactDependencyError(code));
+    }, timeoutMs);
+  });
+  try {
+    // Race the complete operation, including response JSON consumption. Abort
+    // also cancels a real fetch; the race bounds providers that do not settle.
+    return await Promise.race([operation(controller.signal), timeout]);
+  } catch {
+    throw new ContactDependencyError(code);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 const API_HEADERS = {
   "Cache-Control": "no-store",
@@ -51,16 +83,50 @@ async function verifyTurnstile(secret, token, ip, allowedHostnames) {
   body.set("response", token);
   if (ip !== "unknown") body.set("remoteip", ip);
 
-  const verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-    method: "POST",
-    body
-  });
-  if (!verification.ok) return false;
+  return withDeadline(async (signal) => {
+    const verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body,
+      redirect: "manual",
+      signal
+    });
+    if (!verification.ok) throw new Error("TURNSTILE_UNAVAILABLE");
+    const result = await verification.json();
+    return result?.success === true
+      && result.action === "contact"
+      && allowedHostnames.has(result.hostname);
+  }, TURNSTILE_TIMEOUT_MS, "CHALLENGE_UNAVAILABLE");
+}
 
-  const result = await verification.json();
-  return result.success === true
-    && result.action === "contact"
-    && allowedHostnames.has(result.hostname);
+function isDeliveryBudgetConfigured(env) {
+  try {
+    deliveryBudgetLimits(env);
+    return typeof env.CONTACT_DELIVERY_BUDGET?.idFromName === "function"
+      && typeof env.CONTACT_DELIVERY_BUDGET?.get === "function";
+  } catch {
+    return false;
+  }
+}
+
+async function reserveDelivery(env) {
+  return withDeadline(async (signal) => {
+    const id = env.CONTACT_DELIVERY_BUDGET.idFromName(env.GMAIL_ACCOUNT_EMAIL);
+    const result = await env.CONTACT_DELIVERY_BUDGET.get(id).fetch("https://delivery-budget/reserve", {
+      method: "POST", signal
+    });
+    if (!result.ok) throw new Error("DELIVERY_BUDGET_UNAVAILABLE");
+    const budget = await result.json();
+    if (typeof budget?.allowed !== "boolean"
+      || (!budget.allowed && (!Number.isInteger(budget.retryAfter) || budget.retryAfter < 1 || budget.retryAfter > 86_400))) {
+      throw new Error("INVALID_DELIVERY_BUDGET_RESPONSE");
+    }
+    // Only fixed alert codes are logged, never the account, IP, input or
+    // provider response. The object suppresses repeated alerts per limit window.
+    if (["DELIVERY_BUDGET_NEAR_LIMIT", "DELIVERY_BUDGET_EXHAUSTED"].includes(budget.alert)) {
+      console.warn("Contact delivery budget alert", { code: budget.alert });
+    }
+    return budget;
+  }, DELIVERY_BUDGET_TIMEOUT_MS, "DELIVERY_BUDGET_UNAVAILABLE");
 }
 
 async function readLimitedBody(request) {
@@ -117,8 +183,12 @@ async function handleContact(request, env) {
   const validated = validateContactPayload(input);
   if (!validated.ok) return response(400, { ok: false, code: validated.code });
 
-  if (!env.TURNSTILE_SECRET || !isGmailConfigured(env)) {
+  if (env.CONTACT_DELIVERY_ENABLED !== "true" || !env.TURNSTILE_SECRET || !isGmailConfigured(env)) {
     return response(503, { ok: false, code: "SERVICE_NOT_CONFIGURED" });
+  }
+  if (!isDeliveryBudgetConfigured(env)) {
+    console.error("Contact dependency unavailable", { code: "DELIVERY_BUDGET_UNAVAILABLE" });
+    return response(503, { ok: false, code: "DELIVERY_BUDGET_UNAVAILABLE" });
   }
 
   const challengeValid = await verifyTurnstile(
@@ -128,6 +198,11 @@ async function handleContact(request, env) {
     splitCsv(env.ALLOWED_HOSTNAMES)
   );
   if (!challengeValid) return response(400, { ok: false, code: "CHALLENGE_FAILED" });
+
+  const budget = await reserveDelivery(env);
+  if (!budget.allowed) {
+    return response(429, { ok: false, code: "DELIVERY_LIMIT_REACHED" }, { "Retry-After": String(budget.retryAfter) });
+  }
 
   await sendGmail(validated.value, env);
   return response(200, { ok: true });
@@ -142,6 +217,10 @@ async function handleApi(request, env) {
     try {
       return await handleContact(request, env);
     } catch (error) {
+      if (error instanceof ContactDependencyError) {
+        console.error("Contact dependency unavailable", { code: error.code });
+        return response(503, { ok: false, code: error.code });
+      }
       if (error instanceof GmailDeliveryError) {
         console.error("Contact mail delivery failed", { code: error.code, status: error.status, reason: error.reason });
         return response(502, { ok: false, code: "MAIL_SERVICE_ERROR" });

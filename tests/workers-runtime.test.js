@@ -79,7 +79,7 @@ test('실제 Workers 실행 환경에서 길이 헤더 없는 과대 문의 본�
           modulesRoot:root,
           modules: {
             'runtime-entry.js': {type:'esm',contents:entry},
-            ...Object.fromEntries(['src/index.js','src/gmail.js','src/email.js','src/validation.js'].map(file => [file,{type:'esm',contents:readFileSync(path.join(root,file),'utf8')}]))
+            ...Object.fromEntries(['src/index.js','src/gmail.js','src/email.js','src/validation.js','src/delivery-budget.js'].map(file => [file,{type:'esm',contents:readFileSync(path.join(root,file),'utf8')}]))
           }
         }
       },
@@ -101,6 +101,53 @@ test('실제 Workers 실행 환경에서 길이 헤더 없는 과대 문의 본�
     });
     assert.equal(response.status, 413);
     assert.deepEqual(await response.json(), {ok:false,code:'BODY_TOO_LARGE'});
+  } finally {
+    await runtime.dispose();
+  }
+});
+
+test('SQLite Durable Object에서 동시 발송 예약도 계정 전체 1분 예산을 넘지 못한다', async () => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const name = 'delivery-budget-runtime-check';
+  const entry = `
+    export { ContactDeliveryBudget } from './src/delivery-budget.js';
+    export default { fetch(request, env) {
+      const id = env.CONTACT_DELIVERY_BUDGET.idFromName('test-account');
+      return env.CONTACT_DELIVERY_BUDGET.get(id).fetch('https://budget/reserve', {method:'POST',signal:AbortSignal.timeout(5000)});
+    }};
+  `;
+  const runtime = new Miniflare({
+    telemetry: { enabled:false },
+    workers: [{
+      config: {
+        name, compatibilityDate:'2026-09-10',
+        env: {
+          CONTACT_BUDGET_MINUTE_LIMIT: {type:'json',value:'10'},
+          CONTACT_BUDGET_DAY_LIMIT: {type:'json',value:'100'},
+          CONTACT_DELIVERY_BUDGET: {type:'durable-object',worker:name,exportName:'ContactDeliveryBudget'}
+        },
+        exports: { ContactDeliveryBudget: {type:'durable-object',storage:'sqlite'} },
+        manifest: {
+          mainModule:'runtime-entry.js', modulesRoot:root,
+          modules: {
+            'runtime-entry.js': {type:'esm',contents:entry},
+            'src/delivery-budget.js': {type:'esm',contents:readFileSync(path.join(root,'src/delivery-budget.js'),'utf8')}
+          }
+        }
+      },
+      dev: {rootPath:root,unsafeEphemeralDurableObjects:true}
+    }]
+  });
+  try {
+    const responses = await Promise.all(Array.from({length:30}, () => runtime.dispatchFetch('http://localhost/reserve')));
+    const results = await Promise.all(responses.map(async (response) => {
+      assert.equal(response.status,200, await response.clone().text());
+      return response.json();
+    }));
+    assert.equal(results.filter((result) => result.allowed).length,10);
+    assert.equal(results.filter((result) => !result.allowed).length,20);
+    assert.equal(results.filter((result) => result.alert === 'DELIVERY_BUDGET_EXHAUSTED').length,1);
+    assert.ok(results.filter((result) => !result.allowed).every((result) => result.retryAfter >= 1 && result.retryAfter <= 60));
   } finally {
     await runtime.dispose();
   }

@@ -13,6 +13,13 @@ const env = {
   TURNSTILE_SECRET: "test-turnstile-secret",
   ALLOWED_ORIGINS: "https://intronglobal.co.kr",
   ALLOWED_HOSTNAMES: "intronglobal.co.kr",
+  CONTACT_DELIVERY_ENABLED: "true",
+  CONTACT_BUDGET_MINUTE_LIMIT: "10",
+  CONTACT_BUDGET_DAY_LIMIT: "100",
+  CONTACT_DELIVERY_BUDGET: {
+    idFromName: (name) => name,
+    get: () => ({ fetch: async () => Response.json({ allowed: true }) })
+  },
   CONTACT_RATE_LIMITER: { limit: async () => ({ success: true }) }
 };
 const contact = {
@@ -170,8 +177,92 @@ test("외부 출처·동의 누락·발송 제한·연결키 누락은 메일 �
   assert.equal((await worker.fetch(request(contact, "https://untrusted.example"), env)).status, 403);
   assert.equal((await worker.fetch(request({ ...contact, privacyConsent: false }), env)).status, 400);
   assert.equal((await worker.fetch(request(), { ...env, GMAIL_REFRESH_TOKEN: "" })).status, 503);
+  assert.equal((await worker.fetch(request(), { ...env, CONTACT_DELIVERY_ENABLED: "false" })).status, 503);
   assert.equal((await worker.fetch(request(), { ...env, CONTACT_RATE_LIMITER: { limit: async () => ({ success: false }) } })).status, 429);
   assert.equal(mock.calls.length, 0);
+});
+
+test("전체 발송 예산이 없거나 잘못 설정되면 외부 요청 전에 차단한다", async (t) => {
+  const mock = googleMock();
+  const logs = [];
+  t.mock.method(globalThis, "fetch", mock.fetcher);
+  t.mock.method(console, "error", (...values) => logs.push(values));
+  for (const override of [
+    { CONTACT_DELIVERY_BUDGET: undefined },
+    { CONTACT_BUDGET_DAY_LIMIT: "0" },
+    { CONTACT_BUDGET_MINUTE_LIMIT: "not-a-number" }
+  ]) {
+    const result = await worker.fetch(request(), { ...env, ...override });
+    assert.equal(result.status, 503);
+    assert.deepEqual(await result.json(), { ok: false, code: "DELIVERY_BUDGET_UNAVAILABLE" });
+  }
+  assert.equal(mock.calls.length, 0);
+  assert.equal(logs.length, 3);
+});
+
+test("전체 예산 소진과 예산 저장소 장애는 Google을 호출하지 않는다", async (t) => {
+  const mock = googleMock();
+  const logs = [];
+  t.mock.method(globalThis, "fetch", mock.fetcher);
+  t.mock.method(console, "warn", (...values) => logs.push(values));
+  t.mock.method(console, "error", (...values) => logs.push(values));
+  const binding = (fetch) => ({ idFromName: (name) => name, get: () => ({ fetch }) });
+  const limited = await worker.fetch(request(), { ...env, CONTACT_DELIVERY_BUDGET: binding(async () => Response.json({
+    allowed: false, retryAfter: 3600, alert: "DELIVERY_BUDGET_EXHAUSTED", private: contact.message
+  })) });
+  assert.equal(limited.status, 429);
+  assert.equal(limited.headers.get("Retry-After"), "3600");
+  assert.deepEqual(await limited.json(), { ok: false, code: "DELIVERY_LIMIT_REACHED" });
+  const unavailable = await worker.fetch(request(), { ...env, CONTACT_DELIVERY_BUDGET: binding(async () => {
+    throw new Error(env.GMAIL_REFRESH_TOKEN);
+  }) });
+  assert.equal(unavailable.status, 503);
+  assert.deepEqual(await unavailable.json(), { ok: false, code: "DELIVERY_BUDGET_UNAVAILABLE" });
+  assert.ok(mock.calls.every((call) => call.url.endsWith("/siteverify")));
+  for (const value of [env.GMAIL_REFRESH_TOKEN, env.GMAIL_ACCOUNT_EMAIL, contact.message, contact.email]) {
+    assert.equal(JSON.stringify(logs).includes(value), false);
+  }
+});
+
+test("자동입력 방지 실패는 전체 발송 예산을 소비하지 않는다", async (t) => {
+  let reservations = 0;
+  t.mock.method(globalThis, "fetch", async () => json({ success: false }));
+  const result = await worker.fetch(request(), {
+    ...env,
+    CONTACT_DELIVERY_BUDGET: {
+      idFromName: (name) => name,
+      get: () => ({ fetch: async () => { reservations++; return json({ allowed: true }); } })
+    }
+  });
+  assert.equal(result.status, 400);
+  assert.equal(reservations, 0);
+});
+
+test("Turnstile 연결과 응답 본문 지연 모두 제한 시간 후 안전하게 실패한다", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  t.mock.method(console, "error", () => {});
+  for (const phase of ["headers", "body"]) {
+    let signal;
+    let started;
+    const waiting = new Promise((resolve) => { started = resolve; });
+    const fetchMock = t.mock.method(globalThis, "fetch", async (_url, options) => {
+      signal = options.signal;
+      if (phase === "headers") {
+        started();
+        return new Promise(() => {});
+      }
+      return { ok: true, json() { started(); return new Promise(() => {}); } };
+    });
+    const pending = worker.fetch(request(), env);
+    await waiting;
+    t.mock.timers.tick(5001);
+    const result = await pending;
+    assert.equal(result.status, 503);
+    assert.deepEqual(await result.json(), { ok: false, code: "CHALLENGE_UNAVAILABLE" });
+    assert.equal(signal.aborted, true);
+    assert.equal(fetchMock.mock.callCount(), 1);
+    fetchMock.mock.restore();
+  }
 });
 
 test("본문을 읽기 전에 요청 속도를 제한한다", async () => {
