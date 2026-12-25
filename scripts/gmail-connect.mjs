@@ -7,9 +7,9 @@ import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { GMAIL_SEND_SCOPE, getGmailAuthorization, hasSendOnlyScopes } from "../src/gmail.js";
+import { GMAIL_SEND_SCOPE, GMAIL_SENDER, INQUIRY_RECIPIENT, getGmailAuthorization, hasSendOnlyScopes } from "../src/gmail.js";
 
-export const ACCOUNT = "intron1101@gmail.com";
+export const ACCOUNT = GMAIL_SENDER;
 export const REDIRECT_URI = "http://127.0.0.1:53682/oauth2/callback";
 const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STATUS_FILE = path.join(PROJECT_ROOT, '.wrangler', 'gmail-connection-status.json');
@@ -236,7 +236,7 @@ async function main() {
       GMAIL_CLIENT_SECRET: clientSecret,
       GMAIL_REFRESH_TOKEN: tokens.refresh_token,
       GMAIL_ACCOUNT_EMAIL: ACCOUNT,
-      CONTACT_TO_EMAIL: ACCOUNT
+      CONTACT_TO_EMAIL: INQUIRY_RECIPIENT
     });
     await connectionStatus('awaiting_registration');
     console.log(`\n${ACCOUNT} 계정과 발송 권한을 확인했습니다. 테스트 메일은 보내지 않았습니다.`);

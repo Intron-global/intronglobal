@@ -36,7 +36,7 @@ function footer(copy, page, base, legacy) {
       <div class="footer-company"><strong>INTRON GLOBAL CO., LTD.</strong><br>${copy.footerBusiness}<br>${copy.footerAddress}
         <small class="footer-copyright">© <span id="year"></span> INTRON GLOBAL CO., LTD.</small>
       </div>
-      ${legacy ? '<div class="footer-contact"><a href="mailto:intron1101@gmail.com">intron1101@gmail.com</a><br>FAX. 0504-423-5748</div>' : ''}
+      ${legacy ? '<div class="footer-contact"><a href="mailto:intronglobal.info@gmail.com">intronglobal.info@gmail.com</a><br>FAX. 0504-423-5748</div>' : ''}
       <a href="#top" class="to-top">${copy.toTop}</a>
     </div>
   </footer>`;

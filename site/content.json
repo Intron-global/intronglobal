@@ -73,7 +73,7 @@
           "id": "storage",
           "title": "Where your inquiry is kept",
           "paragraphs": [
-            "Your company name, contact name, email address and message are kept in the incoming and sent mail of INTRON GLOBAL’s business Gmail account. The website does not maintain a separate inquiry database or a public inquiry board.",
+            "Your company name, contact name, email address and message are stored in the Sent folder of INTRON GLOBAL’s sending Gmail account and the inbox of its receiving account. The website does not maintain a separate inquiry database or a public inquiry board.",
             "Our inquiry application records the status and type of email delivery errors for troubleshooting. These error records do not include your message text. The hosting, verification and email providers describe their own service records in their respective privacy notices."
           ]
         },
@@ -249,7 +249,7 @@
       "cards": [
         [
           "EMAIL",
-          "intron1101@gmail.com"
+          "intronglobal.info@gmail.com"
         ],
         [
           "FAX",
@@ -339,7 +339,7 @@
           "id": "storage",
           "title": "문의 내역의 보관",
           "paragraphs": [
-            "회사명, 담당자 이름, 이메일 주소와 문의 내용은 인트론글로벌 업무용 Gmail 계정의 수신·발신 메일에 보관됩니다. 홈페이지에 별도의 문의 게시판이나 문의 내역 데이터베이스를 운영하지 않습니다.",
+            "회사명, 담당자 이름, 이메일 주소와 문의 내용은 인트론글로벌의 발신 및 수신 Gmail 계정에 각각 보관됩니다. 홈페이지에 별도의 문의 게시판이나 문의 내역 데이터베이스를 운영하지 않습니다.",
             "인트론글로벌의 문의 처리 프로그램은 메일 전송 오류를 확인하기 위한 상태와 오류 유형을 기록합니다. 이 오류 기록에는 문의 본문을 넣지 않습니다. 웹 호스팅, 스팸 방지 및 메일 서비스 자체의 운영 기록에는 각 서비스의 개인정보처리방침이 적용됩니다."
           ]
         },
@@ -515,7 +515,7 @@
       "cards": [
         [
           "이메일",
-          "intron1101@gmail.com"
+          "intronglobal.info@gmail.com"
         ],
         [
           "팩스",

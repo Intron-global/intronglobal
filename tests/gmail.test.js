@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import worker from "../src/index.js";
 import { buildGmailRaw, GMAIL_SEND_SCOPE, getGmailAuthorization, hasSendOnlyScopes, isGmailConfigured, sendGmail } from "../src/gmail.js";
@@ -6,7 +7,7 @@ import { ACCOUNT, createAuthorizationRequest, parseGoogleClientJson, REDIRECT_UR
 
 const env = {
   GMAIL_ACCOUNT_EMAIL: "intron1101@gmail.com",
-  CONTACT_TO_EMAIL: "intron1101@gmail.com",
+  CONTACT_TO_EMAIL: "intronglobal.info@gmail.com",
   GMAIL_CLIENT_ID: "test-client.apps.googleusercontent.com",
   GMAIL_CLIENT_SECRET: "test-client-secret",
   GMAIL_REFRESH_TOKEN: "test-refresh-token",
@@ -57,11 +58,26 @@ test("Gmail 발송 외의 메일 읽기·삭제 권한을 거절한다", () => {
   assert.equal(hasSendOnlyScopes("openid email"), false);
 });
 
-test("연결키 누락과 외부 수신 주소 설정을 비활성 상태로 판단한다", () => {
+test("운영 발신 계정과 지정한 문의 수신 주소만 허용한다", () => {
+  const { vars } = JSON.parse(readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8"));
+  assert.equal(vars.GMAIL_ACCOUNT_EMAIL, ACCOUNT);
+  assert.equal(vars.CONTACT_TO_EMAIL, env.CONTACT_TO_EMAIL);
+  assert.equal(isGmailConfigured({ ...env, ...vars }), true);
+  for (const override of [
+    { CONTACT_TO_EMAIL: env.GMAIL_ACCOUNT_EMAIL },
+    { CONTACT_TO_EMAIL: "other@example.com" },
+    { GMAIL_ACCOUNT_EMAIL: env.CONTACT_TO_EMAIL }
+  ]) {
+    const invalid = { ...env, ...override };
+    assert.equal(isGmailConfigured(invalid), false);
+    assert.throws(() => buildGmailRaw(contact, invalid), {code: "GMAIL_INVALID_ENVELOPE"});
+  }
+});
+
+test("연결키가 빠져 있으면 발송을 비활성화한다", () => {
   assert.equal(isGmailConfigured(env), true);
   assert.equal(isGmailConfigured({ ...env, GMAIL_REFRESH_TOKEN: "" }), false);
   assert.equal(isGmailConfigured({ ...env, GMAIL_REFRESH_TOKEN: "replace_with_token" }), false);
-  assert.equal(isGmailConfigured({ ...env, CONTACT_TO_EMAIL: "other@example.com" }), false);
 });
 
 test("방문자는 수신 주소를 바꿀 수 없고 한국어와 이모지는 그대로 전달한다", () => {
@@ -70,7 +86,7 @@ test("방문자는 수신 주소를 바꿀 수 없고 한국어와 이모지는 
   const message = Buffer.from(raw, "base64url").toString("utf8");
   const [headers, body] = message.split("\r\n\r\n");
   assert.match(headers, /^From: INTRON GLOBAL Website <intron1101@gmail.com>\r\n/);
-  assert.match(headers, /\r\nTo: intron1101@gmail.com\r\n/);
+  assert.deepEqual(headers.split("\r\n").filter(line => /^(To|Cc|Bcc):/i.test(line)), ["To: intronglobal.info@gmail.com"]);
   assert.match(headers, /\r\nReply-To: visitor@example.com\r\n/);
   assert.match(headers, /Content-Type: text\/plain; charset=UTF-8/);
   const text = Buffer.from(body.replace(/\s/g, ""), "base64").toString("utf8");

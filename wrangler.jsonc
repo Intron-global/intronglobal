@@ -18,7 +18,7 @@
   "vars": {
     "ALLOWED_ORIGINS": "https://www.intronglobal.co.kr,https://intronglobal.co.kr,https://intronglobal.dlwnsdn0825.workers.dev",
     "ALLOWED_HOSTNAMES": "www.intronglobal.co.kr,intronglobal.co.kr,intronglobal.dlwnsdn0825.workers.dev",
-    "CONTACT_TO_EMAIL": "intron1101@gmail.com",
+    "CONTACT_TO_EMAIL": "intronglobal.info@gmail.com",
     "GMAIL_ACCOUNT_EMAIL": "intron1101@gmail.com",
     "CONTACT_DELIVERY_ENABLED": "true",
     "CONTACT_BUDGET_MINUTE_LIMIT": "10",

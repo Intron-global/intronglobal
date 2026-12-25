@@ -23,7 +23,7 @@ test('실제 Workers 실행 환경에서 Google 인증 요청을 구성하며 �
         await getGmailAuthorization({
           GMAIL_CLIENT_ID:'test.apps.googleusercontent.com', GMAIL_CLIENT_SECRET:'test-secret',
           GMAIL_REFRESH_TOKEN:'test-refresh', GMAIL_ACCOUNT_EMAIL:'intron1101@gmail.com',
-          CONTACT_TO_EMAIL:'intron1101@gmail.com'
+          CONTACT_TO_EMAIL:'intronglobal.info@gmail.com'
         }, mockGoogle);
         return Response.json({ok:true,modes});
       } catch (error) { return Response.json({ok:false,code:error.code}, {status:500}); }

@@ -1,6 +1,8 @@
 import { buildEmailPayload } from "./email.js";
 
 export const GMAIL_SEND_SCOPE = "https://www.googleapis.com/auth/gmail.send";
+export const GMAIL_SENDER = "intron1101@gmail.com";
+export const INQUIRY_RECIPIENT = "intronglobal.info@gmail.com";
 const IDENTITY_SCOPES = new Set(["openid", "email", "https://www.googleapis.com/auth/userinfo.email"]);
 const MAILBOX = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,}$/;
 const REQUEST_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -25,11 +27,14 @@ export function hasSendOnlyScopes(scope) {
     && granted.every((item) => item === GMAIL_SEND_SCOPE || IDENTITY_SCOPES.has(item));
 }
 
+function hasApprovedMailboxes(env) {
+  return env.GMAIL_ACCOUNT_EMAIL === GMAIL_SENDER && env.CONTACT_TO_EMAIL === INQUIRY_RECIPIENT;
+}
+
 export function isGmailConfigured(env) {
-  const required = ["GMAIL_CLIENT_ID", "GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN", "GMAIL_ACCOUNT_EMAIL", "CONTACT_TO_EMAIL"];
+  const required = ["GMAIL_CLIENT_ID", "GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN"];
   return required.every((key) => typeof env[key] === "string" && env[key].trim() && !/^replace_/i.test(env[key]))
-    && MAILBOX.test(env.GMAIL_ACCOUNT_EMAIL)
-    && env.GMAIL_ACCOUNT_EMAIL === env.CONTACT_TO_EMAIL;
+    && hasApprovedMailboxes(env);
 }
 
 function base64(value) {
@@ -53,8 +58,7 @@ function encodedSubject(subject) {
 }
 
 export function buildGmailRaw(contact, env) {
-  if (!MAILBOX.test(env.GMAIL_ACCOUNT_EMAIL || "")
-    || env.GMAIL_ACCOUNT_EMAIL !== env.CONTACT_TO_EMAIL
+  if (!hasApprovedMailboxes(env)
     || !MAILBOX.test(contact.email || "")
     || !REQUEST_ID.test(contact.requestId || "")) {
     throw new GmailDeliveryError("GMAIL_INVALID_ENVELOPE");

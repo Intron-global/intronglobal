@@ -125,8 +125,8 @@
             },
             'error-callback': () => {
               challengeMessage(ko
-                ? '자동입력 방지 확인에 실패했습니다. 인증을 다시 시도해 주세요. 계속 실패하면 다른 브라우저에서 열거나 intron1101@gmail.com으로 문의해 주세요.'
-                : 'Verification failed. Please retry. If it keeps failing, try another browser or email intron1101@gmail.com.', true);
+                ? '자동입력 방지 확인에 실패했습니다. 인증을 다시 시도해 주세요. 계속 실패하면 다른 브라우저에서 열거나 intronglobal.info@gmail.com으로 문의해 주세요.'
+                : 'Verification failed. Please retry. If it keeps failing, try another browser or email intronglobal.info@gmail.com.', true);
               return true;
             },
             'expired-callback': () => {
@@ -139,8 +139,8 @@
         })
         .catch(() => {
           challengeMessage(ko
-            ? '자동입력 방지 화면을 불러오지 못했습니다. 인증을 다시 시도하거나 intron1101@gmail.com으로 문의해 주세요.'
-            : 'Could not load verification. Please retry or email intron1101@gmail.com.', true);
+            ? '자동입력 방지 화면을 불러오지 못했습니다. 인증을 다시 시도하거나 intronglobal.info@gmail.com으로 문의해 주세요.'
+            : 'Could not load verification. Please retry or email intronglobal.info@gmail.com.', true);
         });
     }
 
