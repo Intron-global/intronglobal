@@ -101,7 +101,7 @@
     "navContact": "Contact",
     "heroEyebrow": "GLOBAL SOURCING · IMPORT · EXPORT",
     "heroTitle": "Your Trusted Partner,<br><em>INTRON GLOBAL</em>",
-    "heroCopy": "'INTRO' for a new beginning, 'ON' for moving forward.<br>INTRON GLOBAL specializes in the distribution of chemical products across domestic and global markets.<br>Partner with us to drive your business forward.",
+    "heroCopy": "'INTRO' for a new beginning, 'ON' for moving forward.<br>INTRON GLOBAL supplies glass fibers, carbon fibers and engineering resins to customers in Korea and around the world.",
     "heroButton": "Explore our products <span>↘</span>",
     "heroLink": "Meet INTRON <span>↓</span>",
     "scroll": "SCROLL TO DISCOVER",
@@ -110,7 +110,7 @@
     "statThree": "Import, export<br>& distribution",
     "aboutEyebrow": "ABOUT US",
     "aboutTitle": "Connecting suppliers<br>with markets worldwide.",
-    "aboutLead": "INTRON GLOBAL is a trading company specializing in the import, export and distribution of high-performance fibers for composites, engineering plastics, functional additives, and water treatment equipment and components.",
+    "aboutLead": "INTRON GLOBAL imports, exports and distributes glass fibers, carbon fibers, engineering resins and functional additives for plastics and composites.",
     "aboutCopy": "We work with chemical and materials manufacturers to source the products our customers need. We check product quality and supply conditions, and coordinate reliable supply to domestic and international markets.",
     "aboutLink": "Our global reach <span>→</span>",
     "principle1Title": "Quality-led sourcing",
@@ -120,32 +120,27 @@
     "principle3Title": "Sustainable sourcing",
     "principle3Copy": "Recycled resins & PFAS-free solutions",
     "solutionsEyebrow": "PRODUCTS WE TRADE",
-    "solutionsTitle": "Industrial materials.<br>Global trade connections.",
-    "solutionsIntro": "We source products from domestic and international manufacturers and supply them through import, export and distribution.",
+    "solutionsTitle": "Industrial materials<br>and equipment.",
+    "solutionsIntro": "We specialize in glass fibers, carbon fibers and resins for plastics and composites.",
     "solution1Tag": "MATERIALS",
-    "solution1Title": "Glass&amp;Carbon<br>Fibers, Resins",
-    "solution1Summary": "We source and supply glass fibers, carbon fibers and resins to domestic and international customers.",
+    "solution1Title": "Glass fibers,<br>carbon fibers &amp; resins",
+    "solution1Summary": "We supply reinforcement fibers and resins for engineering plastics and composites.",
     "solution1Item1": "OCF glass fiber chopped strands",
     "solution1Item2": "Carbon fiber chopped strands",
     "solution1Item3": "PA, PP, PC, POM, EVA & recycled resins",
     "solution2Tag": "PERFORMANCE",
-    "solution2Title": "Additives<br>& modifiers",
-    "solution2Summary": "We source and supply additives and modifiers to improve plastics performance.",
-    "solution2Item1": "Sourcing of custom masterbatch from Korean manufacturers",
+    "solution2Title": "Additives<br>&amp; modifiers",
+    "solution2Summary": "We source additives and modifiers to improve the performance of plastics.",
+    "solution2Item1": "Custom masterbatch from Korean manufacturers",
     "solution2Item2": "Impact modifiers, antioxidants & UV stabilizers",
-    "solution2Item3": "PFAS-free heat stabilizers & anti-dripping agent",
+    "solution2Item3": "PFAS-free heat stabilizers & anti-dripping agents",
     "solution3Tag": "EQUIPMENT SUPPLY",
     "solution3Title": "Water treatment<br>equipment",
-    "solution3Summary": "We source and supply water treatment equipment and components suited to the intended operating conditions.",
+    "solution3Summary": "We supply frame cassettes and components for industrial water treatment systems.",
     "solution3Item1": "High-durability frame cassettes",
-    "solution3Item2": "Sourcing of application-specific water treatment components",
+    "solution3Item2": "Components for specific operating conditions",
     "solution3Item3": "Corrosion resistance & structural stability",
-    "engineeringEyebrow": "WATER TREATMENT EQUIPMENT SUPPLY",
-    "engineeringTitle": "Equipment sourcing<br>for water treatment.",
-    "engineeringCopy": "We trade and supply frame cassette systems with corrosion resistance and structural stability for demanding underwater environments, sourcing equipment and components to suit customer requirements.",
-    "engPoint1": "High corrosion resistance",
-    "engPoint2": "Precision structural design",
-    "engPoint3": "Long lifecycle",
+    "productLink": "View all products",
     "networkEyebrow": "GLOBAL NETWORK",
     "networkTitle": "Connecting suppliers<br>and markets worldwide.",
     "networkIntro": "Our trading network connects suppliers and customers across the EU, UK, Turkey, the Middle East and Korea.",
@@ -164,14 +159,19 @@
     "navLabel": "Primary navigation",
     "languageLabel": "Change language",
     "menuLabel": "Open menu",
-    "productAlt": "Industrial water treatment membrane frame cassette",
+    "photoAlt": {
+      "fibers": "Bundles of translucent glass fibers and black carbon fibers beside clear resin pellets",
+      "resins": "Translucent engineering resin pellets",
+      "additives": "White additive powder and teal and black masterbatch pellets in glass dishes",
+      "equipment": "Industrial water treatment membrane frame cassette"
+    },
     "networkLabel": "INTRON GLOBAL sales areas",
     "mapAlt": "Trading network linking Korea with the EU and UK, Turkey and the Middle East",
     "homeTitle": "INTRON GLOBAL | Global Trading & Distribution",
     "about": {
       "label": "ABOUT INTRON",
       "title": "A trading partner<br>connecting global markets.",
-      "intro": "INTRON GLOBAL is a trading company specializing in the import, export and distribution of high-performance fibers, engineering plastics, functional additives, and water treatment equipment and components.",
+      "intro": "INTRON GLOBAL imports, exports and distributes glass fibers, carbon fibers, engineering resins and functional additives for plastics and composites.",
       "lead": "We source products from domestic and international manufacturers and connect them with customers through import, export and distribution.",
       "facts": [
         [
@@ -193,10 +193,10 @@
     "materials": {
       "label": "PRODUCTS WE TRADE",
       "title": "Sourcing products.<br>Connecting markets.",
-      "intro": "Explore the industrial materials and water treatment equipment and components we import, export and distribute.",
+      "intro": "Explore our glass and carbon fibers, resins, performance additives and water treatment equipment.",
       "groups": [
         [
-          "01",
+          "fibers",
           "GLASS & CARBON FIBERS",
           "We source and distribute high-strength reinforcement materials for engineering plastics and composites.",
           [
@@ -206,7 +206,7 @@
           ]
         ],
         [
-          "02",
+          "resins",
           "ENGINEERING RESINS",
           "We source and supply base, specialty and recycled resins suited to application requirements.",
           [
@@ -217,7 +217,7 @@
           ]
         ],
         [
-          "03",
+          "additives",
           "PERFORMANCE ADDITIVES",
           "We source and supply functional additives and custom masterbatch from domestic and international manufacturers.",
           [
@@ -228,7 +228,7 @@
           ]
         ],
         [
-          "04",
+          "equipment",
           "WATER TREATMENT EQUIPMENT",
           "We trade and supply water treatment equipment and components for underwater operating conditions.",
           [
@@ -240,7 +240,7 @@
       ],
       "afterTitle": "From product sourcing<br>to international trade.",
       "after": "We source products through domestic and international manufacturers and support import, export and distribution. Share your product and application requirements so we can help identify suitable suppliers and products.",
-      "description": "Explore the industrial materials and water treatment equipment imported, exported and distributed by INTRON GLOBAL."
+      "description": "INTRON GLOBAL supplies glass fibers, carbon fibers, engineering resins, performance additives and water treatment equipment."
     },
     "contact": {
       "label": "TRADE INQUIRIES",
@@ -367,7 +367,7 @@
     "navContact": "문의",
     "heroEyebrow": "글로벌 소싱·수출입·유통",
     "heroTitle": "산업을 움직이는<br><em>무역 전문기업</em>",
-    "heroCopy": "국내외 제조사와 고객을 연결하는 무역회사입니다. 고성능 섬유, 엔지니어링 레진, 기능성 첨가제를 소싱하고 수출입·유통을 통해 공급합니다.",
+    "heroCopy": "인트론글로벌은 유리섬유와 탄소섬유, 엔지니어링 레진을 국내외 제조사에서 조달해 전 세계 고객에게 공급합니다.",
     "heroButton": "취급품목 보기 <span>↘</span>",
     "heroLink": "인트론글로벌 소개 <span>↓</span>",
     "scroll": "아래로 내려 더 보기",
@@ -376,7 +376,7 @@
     "statThree": "수출입<br>및 유통",
     "aboutEyebrow": "회사소개",
     "aboutTitle": "세계의 공급처와<br>국내외 시장을 잇습니다.",
-    "aboutLead": "인트론글로벌은 복합소재용 고성능 섬유, 엔지니어링 플라스틱, 기능성 첨가제와 수처리 설비·부품을 취급하는 수출입·유통 전문 무역회사입니다.",
+    "aboutLead": "인트론글로벌은 플라스틱과 복합소재에 쓰이는 유리섬유, 탄소섬유, 엔지니어링 레진과 기능성 첨가제를 수출입·유통합니다.",
     "aboutCopy": "국내외 화학·소재 제조사와 협력해 고객이 필요한 제품을 조달합니다. 제품의 품질과 공급 조건을 확인하고, 국내외 시장에 안정적으로 공급합니다.",
     "aboutLink": "글로벌 네트워크 <span>→</span>",
     "principle1Title": "품질을 확인한 제품 공급",
@@ -386,32 +386,27 @@
     "principle3Title": "친환경 제품 소싱",
     "principle3Copy": "재생 레진과 PFAS-free 솔루션",
     "solutionsEyebrow": "주요 취급품목",
-    "solutionsTitle": "산업용 소재와 부품,<br>국내외 시장을 잇습니다.",
-    "solutionsIntro": "고객이 필요한 제품을 찾아 국내외 제조사와 연결하고, 수출입과 유통을 통해 공급합니다.",
+    "solutionsTitle": "산업용 소재와 설비",
+    "solutionsIntro": "플라스틱과 복합소재에 쓰이는 유리섬유, 탄소섬유, 레진을 주력으로 공급합니다.",
     "solution1Tag": "소재",
-    "solution1Title": "유리섬유·탄소섬유<br>및 레진",
-    "solution1Summary": "유리섬유, 탄소섬유와 각종 레진을 소싱해 국내외 고객에게 공급합니다.",
+    "solution1Title": "유리섬유·탄소섬유·레진",
+    "solution1Summary": "복합소재용 보강섬유와 엔지니어링 레진, 재생 레진을 공급합니다.",
     "solution1Item1": "OCF 유리섬유 촙드 스트랜드",
     "solution1Item2": "탄소섬유 촙드 스트랜드",
     "solution1Item3": "PA, PP, PC, POM, EVA 및 재생 레진",
     "solution2Tag": "기능성 첨가제",
     "solution2Title": "첨가제·개질제",
-    "solution2Summary": "플라스틱의 성능 개선에 필요한 첨가제와 개질제를 조달·공급합니다.",
+    "solution2Summary": "플라스틱의 성능을 높이는 첨가제와 개질제를 공급합니다.",
     "solution2Item1": "국내 제조사의 맞춤형 마스터배치 공급",
     "solution2Item2": "충격보강제, 산화방지제, UV 안정제",
     "solution2Item3": "PFAS-free 열안정제 및 난연 보조제",
     "solution3Tag": "설비·부품 유통",
-    "solution3Title": "수처리<br>설비·부품",
-    "solution3Summary": "수처리 현장에 필요한 설비와 부품을 취급하고, 사용 환경에 맞는 제품을 공급합니다.",
+    "solution3Title": "수처리 설비·부품",
+    "solution3Summary": "수처리 현장의 사용 조건에 맞춰 프레임 카세트와 부품을 공급합니다.",
     "solution3Item1": "내구성이 높은 프레임 카세트",
-    "solution3Item2": "사용 용도에 맞는 수처리 부품 조달",
+    "solution3Item2": "용도에 맞는 산업용 수처리 부품",
     "solution3Item3": "내식성 및 구조적 안정성",
-    "engineeringEyebrow": "수처리 설비·부품 공급",
-    "engineeringTitle": "수처리 현장에 필요한<br>설비와 부품을 공급합니다.",
-    "engineeringCopy": "내식성과 구조적 안정성을 갖춘 수처리용 프레임 카세트 시스템을 취급합니다. 가혹한 수중 환경 등 사용 조건과 요구사항에 맞는 설비·부품을 조달해 공급합니다.",
-    "engPoint1": "뛰어난 내식성",
-    "engPoint2": "정밀한 구조 설계",
-    "engPoint3": "오랜 사용 수명",
+    "productLink": "전체 취급품목 보기",
     "networkEyebrow": "글로벌 네트워크",
     "networkTitle": "국내외 공급처와 시장을 잇는<br>글로벌 무역 네트워크",
     "networkIntro": "유럽·영국, 튀르키예, 중동, 한국을 잇는 네트워크를 바탕으로 제품을 조달하고 공급합니다.",
@@ -430,14 +425,19 @@
     "navLabel": "주요 메뉴",
     "languageLabel": "언어 변경",
     "menuLabel": "메뉴 열기",
-    "productAlt": "산업용 수처리 설비의 프레임 카세트",
+    "photoAlt": {
+      "fibers": "투명한 유리섬유와 검은 탄소섬유 다발, 반투명 레진 펠릿",
+      "resins": "반투명 엔지니어링 레진 펠릿",
+      "additives": "유리 접시에 담긴 흰색 첨가제 분말과 청록색·검은색 마스터배치 펠릿",
+      "equipment": "산업용 수처리 설비의 프레임 카세트"
+    },
     "networkLabel": "인트론글로벌 주요 공급 지역",
     "mapAlt": "유럽과 영국, 튀르키예, 중동, 한국의 실제 위치를 표시한 인트론글로벌 공급망 지도",
     "homeTitle": "인트론글로벌 | 무역·수출입·유통",
     "about": {
       "label": "회사소개",
       "title": "국내외 제조사와 시장을 잇는<br>무역 파트너",
-      "intro": "인트론글로벌은 고성능 섬유, 엔지니어링 플라스틱, 기능성 첨가제와 수처리 설비·부품을 취급하는 수출입·유통 전문 무역회사입니다.",
+      "intro": "인트론글로벌은 플라스틱과 복합소재에 쓰이는 유리섬유, 탄소섬유, 엔지니어링 레진과 기능성 첨가제를 수출입·유통합니다.",
       "lead": "고객이 필요한 제품을 국내외 제조사에서 찾아 조달하고, 수출입과 유통을 통해 시장에 공급합니다.",
       "facts": [
         [
@@ -459,10 +459,10 @@
     "materials": {
       "label": "주요 취급품목",
       "title": "필요한 제품을 찾아<br>국내외에 공급합니다.",
-      "intro": "인트론글로벌이 수출입·유통하는 산업용 소재와 수처리 설비·부품을 소개합니다.",
+      "intro": "유리섬유와 탄소섬유, 엔지니어링 레진, 기능성 첨가제와 수처리 설비·부품을 소개합니다.",
       "groups": [
         [
-          "01",
+          "fibers",
           "유리섬유·탄소섬유",
           "엔지니어링 플라스틱과 복합소재에 사용하는 고강도 보강 소재를 소싱·유통합니다.",
           [
@@ -472,9 +472,9 @@
           ]
         ],
         [
-          "02",
+          "resins",
           "엔지니어링 레진",
-          "제품의 용도와 요구 성능에 맞는 범용·특수·재생 레진을 조달·공급합니다.",
+          "제품의 용도에 맞춰 범용 레진과 특수 레진, 재생 레진을 공급합니다.",
           [
             "PA, PP, PC, POM 및 EVA",
             "액상·고상 에폭시 레진 및 HHPA 경화제",
@@ -483,9 +483,9 @@
           ]
         ],
         [
-          "03",
+          "additives",
           "기능성 첨가제",
-          "국내외 제조사의 기능성 첨가제와 맞춤형 마스터배치를 조달·공급합니다.",
+          "국내외 제조사의 기능성 첨가제와 맞춤형 마스터배치를 공급합니다.",
           [
             "우성케미칼 맞춤형 마스터배치 공급",
             "포모사·LG화학 충격보강제",
@@ -494,7 +494,7 @@
           ]
         ],
         [
-          "04",
+          "equipment",
           "수처리 설비·부품",
           "수중 환경에 사용하는 수처리 설비·부품을 취급하고, 요구 조건에 맞는 제품을 조달합니다.",
           [
@@ -506,7 +506,7 @@
       ],
       "afterTitle": "제품 소싱부터 수출입까지,<br>거래를 이어갑니다.",
       "after": "국내외 제조사 네트워크를 통해 제품을 조달하고 수출입·유통을 지원합니다. 필요한 제품과 사용 조건을 알려주시면 적합한 공급처와 제품을 찾는 데 도움을 드립니다.",
-      "description": "인트론글로벌의 주요 수출입·유통 품목과 제품 공급 분야를 소개합니다."
+      "description": "인트론글로벌이 수출입·유통하는 유리섬유, 탄소섬유, 레진, 첨가제와 수처리 설비·부품을 소개합니다."
     },
     "contact": {
       "label": "제품·무역 문의",

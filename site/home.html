@@ -28,17 +28,45 @@
 </section>
 
 <section class="section solutions" id="portfolio">
-  <div class="section-heading heading-row reveal"><div><p class="eyebrow">{{solutionsEyebrow}}</p><h2>{{solutionsTitle}}</h2></div><p class="heading-side">{{solutionsIntro}}</p></div>
-  <div class="solution-list">
-    <article class="solution-card reveal"><div class="solution-index">01</div><div class="solution-top"><span class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9 9-9Z"/><path d="m8 12 4-4 4 4-4 4-4-4Z"/></svg></span><p>{{solution1Tag}}</p></div><h3>{{solution1Title}}</h3><p class="solution-summary">{{solution1Summary}}</p><ul><li>{{solution1Item1}}</li><li>{{solution1Item2}}</li><li>{{solution1Item3}}</li></ul></article>
-    <article class="solution-card featured reveal"><div class="solution-index">02</div><div class="solution-top"><span class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></span><p>{{solution2Tag}}</p></div><h3>{{solution2Title}}</h3><p class="solution-summary">{{solution2Summary}}</p><ul><li>{{solution2Item1}}</li><li>{{solution2Item2}}</li><li>{{solution2Item3}}</li></ul></article>
-    <article class="solution-card reveal"><div class="solution-index">03</div><div class="solution-top"><span class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2 4-7 8-7 12a7 7 0 0 0 14 0c0-4-5-8-7-12Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></span><p>{{solution3Tag}}</p></div><h3>{{solution3Title}}</h3><p class="solution-summary">{{solution3Summary}}</p><ul><li>{{solution3Item1}}</li><li>{{solution3Item2}}</li><li>{{solution3Item3}}</li></ul></article>
+  <div class="section-heading heading-row reveal">
+    <div><p class="eyebrow">{{solutionsEyebrow}}</p><h2>{{solutionsTitle}}</h2></div>
+    <div class="heading-side">
+      <p>{{solutionsIntro}}</p>
+      <a href="materials.html" class="text-link">{{productLink}} <span aria-hidden="true">→</span></a>
+    </div>
   </div>
-</section>
-
-<section class="featured-product">
-  <div class="product-visual generated-product-art"><img src="{{base}}assets/water-treatment-cassette-v2.png" alt="{{productAlt}}" /><p>INTRON<br>TRADING</p></div>
-  <div class="product-content reveal"><p class="eyebrow light">{{engineeringEyebrow}}</p><h2>{{engineeringTitle}}</h2><p>{{engineeringCopy}}</p><div class="product-points"><div><span>01</span><b>{{engPoint1}}</b></div><div><span>02</span><b>{{engPoint2}}</b></div><div><span>03</span><b>{{engPoint3}}</b></div></div></div>
+  <div class="solution-list">
+    <article class="solution-card reveal">
+      {{photo:fibers}}
+      <div class="solution-top">
+        <span class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9 9-9Z"/><path d="m8 12 4-4 4 4-4 4-4-4Z"/></svg></span>
+        <p>{{solution1Tag}}</p><span class="solution-index">01</span>
+      </div>
+      <h3>{{solution1Title}}</h3>
+      <p class="solution-summary">{{solution1Summary}}</p>
+      <ul><li>{{solution1Item1}}</li><li>{{solution1Item2}}</li><li>{{solution1Item3}}</li></ul>
+    </article>
+    <article class="solution-card reveal">
+      {{photo:additives}}
+      <div class="solution-top">
+        <span class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></span>
+        <p>{{solution2Tag}}</p><span class="solution-index">02</span>
+      </div>
+      <h3>{{solution2Title}}</h3>
+      <p class="solution-summary">{{solution2Summary}}</p>
+      <ul><li>{{solution2Item1}}</li><li>{{solution2Item2}}</li><li>{{solution2Item3}}</li></ul>
+    </article>
+    <article class="solution-card reveal">
+      {{photo:equipment}}
+      <div class="solution-top">
+        <span class="solution-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2 4-7 8-7 12a7 7 0 0 0 14 0c0-4-5-8-7-12Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></span>
+        <p>{{solution3Tag}}</p><span class="solution-index">03</span>
+      </div>
+      <h3>{{solution3Title}}</h3>
+      <p class="solution-summary">{{solution3Summary}}</p>
+      <ul><li>{{solution3Item1}}</li><li>{{solution3Item2}}</li><li>{{solution3Item3}}</li></ul>
+    </article>
+  </div>
 </section>
 
 <section class="section network" id="network">

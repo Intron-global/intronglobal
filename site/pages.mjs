@@ -52,11 +52,28 @@ function about(copy) {
     <a class="button button-primary" href="materials.html">${copy.navSolutions} <span>↗</span></a></div></section>`;
 }
 
-function materials(copy) {
+const categoryImages = {
+  fibers: 'glass-carbon-fibers-resins.webp',
+  resins: 'engineering-resins.webp',
+  additives: 'additives-modifiers.webp',
+  equipment: 'water-treatment-cassette.webp'
+};
+
+function categoryPhoto(category, copy, base) {
+  const file = categoryImages[category];
+  const alt = copy.photoAlt[category];
+  if (!file || !alt) throw new Error(`Missing product photo or description: ${category}`);
+  return `<img class="category-photo photo-${category}" src="${base}assets/${file}" alt="${alt}" loading="lazy" decoding="async">`;
+}
+
+function materials(copy, base) {
   const d = copy.materials;
-  const cards = d.groups.map(([number, title, description, items]) => `<article class="portfolio-card">
-    <span>${number}</span><p class="eyebrow">${title}</p><h2>${description}</h2>
-    <ul>${items.map(item => `<li>${item}</li>`).join('')}</ul></article>`).join('\n');
+  const cards = d.groups.map(([category, title, description, items], i) => `<article class="portfolio-card" id="${category}">
+    ${categoryPhoto(category, copy, base)}
+    <div class="portfolio-copy">
+      <span>0${i + 1}</span><p class="eyebrow">${title}</p><h2>${description}</h2>
+      <ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>
+    </div></article>`).join('\n');
   return `<section class="sub-content portfolio-grid">${cards}</section>
     <section class="sub-closing"><p class="eyebrow">INTRON GLOBAL</p><h2>${d.afterTitle}</h2><p>${d.after}</p>
     <a class="button button-primary" href="contact.html">${copy.footerButton}</a></section>`;
@@ -121,7 +138,8 @@ export function renderPage({ page, lang, copy, homeTemplate, legacy = false }) {
   const base = legacy ? './' : '../';
   const styles = ['style', ...(!home ? ['subpage'] : []), ...(page === 'contact' ? ['contact-form'] : []), 'design'];
   const number = ['about', 'materials', 'contact'].indexOf(page) + 1;
-  const content = home ? homeTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  const content = home ? homeTemplate.replace(/\{\{(photo:)?(\w+)\}\}/g, (_, photo, key) => {
+    if (photo) return categoryPhoto(key, copy, base);
     if (key === 'base') return base;
     if (typeof copy[key] !== 'string') throw new Error(`Missing ${lang} home text: ${key}`);
     return copy[key];
