@@ -1,10 +1,20 @@
 <section class="hero">
-  <img class="hero-art" src="{{base}}assets/hero-advanced-materials.png" alt="" aria-hidden="true" />
   <div class="hero-content reveal">
     <p class="eyebrow light">{{heroEyebrow}}</p>
     <h1>{{heroTitle}}</h1>
     <p class="hero-copy">{{heroCopy}}</p>
     <div class="hero-cta"><a class="button button-primary" href="#portfolio">{{heroButton}}</a><a class="text-link light" href="#about">{{heroLink}}</a></div>
+  </div>
+  <div class="fiber-stage">
+    <img class="hero-art" src="{{base}}assets/hero-advanced-materials.png" width="1852" height="849" alt="" />
+    <canvas aria-hidden="true"></canvas>
+    <div class="fiber-note carbon" id="carbon-note"><b lang="en">CARBON FIBER</b>{{heroCarbon}}</div>
+    <div class="fiber-note glass" id="glass-note"><b lang="en">GLASS FIBER</b>{{heroGlass}}</div>
+  </div>
+  <div class="fiber-controls" role="group" aria-label="{{fiberControls}}" hidden>
+    <button type="button" class="fiber-choice" lang="en" aria-describedby="carbon-note" aria-pressed="true"><span>01</span> CARBON FIBER</button>
+    <button type="button" class="fiber-choice" lang="en" aria-describedby="glass-note" aria-pressed="false"><span>02</span> GLASS FIBER</button>
+    <button type="button" class="fiber-toggle" data-pause="{{fiberPause}}" data-play="{{fiberPlay}}" aria-label="{{fiberPause}}"></button>
   </div>
   <div class="hero-stats reveal">
     <div><span>01</span><p>{{statOne}}</p></div>
@@ -13,6 +23,7 @@
   </div>
   <div class="scroll-prompt"><span></span><span>{{scroll}}</span></div>
 </section>
+<script defer src="{{base}}fiber-hero.js"></script>
 
 <section class="section about" id="about">
   <div class="section-heading reveal"><p class="eyebrow">{{aboutEyebrow}}</p><h2>{{aboutTitle}}</h2></div>

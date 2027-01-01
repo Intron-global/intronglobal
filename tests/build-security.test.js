@@ -53,8 +53,14 @@ test('모든 게시 HTML에 리소스보다 앞선 CSP와 referrer 정책을 넣
     const home = await readFile(path.join(output, lang, 'index.html'), 'utf8');
     assert.match(home, /data-scene-src="\.\.\/intro-scene\.js\?v=[0-9a-f]{12}"/);
     assert.doesNotMatch(home, /<script\s+src="[^"]*intro-scene\.js/);
+    assert.match(home, /<script defer src="\.\.\/fiber-hero\.js\?v=[0-9a-f]{12}"/);
+    assert.match(home, /href="\.\.\/fiber-hero\.css\?v=[0-9a-f]{12}"/);
+    assert.match(home, /id="carbon-note">[^\n]+Toray Korea/);
+    assert.ok(home.includes(lang === 'ko' ? '유리섬유 촙드 스트랜드' : 'Glass fiber chopped strands'));
+    assert.doesNotMatch(home, /\b(?:OCF|FTA)\b/i);
+    assert.equal(home.match(/class="fiber-choice"/g)?.length, 2);
     const other = await readFile(path.join(output, lang, 'about.html'), 'utf8');
-    assert.doesNotMatch(other, /intro-scene\.js/);
+    assert.doesNotMatch(other, /intro-scene\.js|fiber-hero\./);
   }
   assert.ok(pages.some(file => file.endsWith('static.html')));
   assert.ok(pages.some(file => file.endsWith('contact.html')));

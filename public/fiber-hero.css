@@ -1,0 +1,174 @@
+/* Keep the original hero visible if the motion layer cannot start. */
+.fiber-stage { position: absolute; inset: 0; pointer-events: none; }
+.fiber-stage canvas, .fiber-note { display: none; }
+.hero.has-fibers { background: #061420; }
+.has-fibers .hero-stats { display: none; }
+.has-fibers .hero-art { filter: saturate(.5) contrast(1.03); object-position: 50% 50%; }
+.has-fibers::before {
+  background: linear-gradient(0deg, #051724cc, transparent 31%),
+              linear-gradient(90deg, #0b222eee 0%, #0c222cd4 32%, #0a1e2a21 62%, transparent);
+}
+.has-fibers .hero-content { max-width: min(46%, 760px); }
+.has-fibers .hero-cta { flex-wrap: wrap; gap: 8px clamp(14px, 2vw, 28px); }
+html:lang(en) .hero.has-fibers h1 { font-size: clamp(26px, 3.15vw, 59px); }
+.has-fibers .fiber-stage canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+.has-fibers .fiber-note {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  opacity: 0;
+  padding-block: clamp(10px, 1vw, 18px);
+  color: white;
+  font-size: clamp(18px, 1.95vw, 38px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+  text-shadow: 0 1px 7px #00111f, 0 1px 20px #00111f;
+}
+.fiber-note::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -38% -30%;
+  background: radial-gradient(ellipse closest-side, #04131ff5 15%, #04131f94 62%, transparent);
+}
+.fiber-note b {
+  display: block;
+  margin-bottom: .38em;
+  font: 800 clamp(11px, 1.08vw, 20px) / 1.3 var(--font);
+  letter-spacing: .14em;
+  color: #b6ecee;
+}
+html:lang(en) .fiber-note { font-size: clamp(16px, 1.56vw, 31px); }
+.fiber-note.carbon { left: 50.2%; bottom: 74%; }
+.fiber-note.glass { left: 47.5%; top: 72%; }
+
+.fiber-controls:not([hidden]) {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2vw, 40px);
+  margin-top: clamp(44px, 5vw, 90px);
+}
+.fiber-controls button {
+  padding: 0;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  color: white;
+  cursor: pointer;
+}
+.fiber-controls button:focus-visible { outline-color: #c2fafa; outline-offset: 3px; }
+.fiber-controls .fiber-choice {
+  position: relative;
+  padding-bottom: 8px;
+  width: clamp(122px, 12vw, 234px);
+  color: #a0b6c0;
+  font: 700 clamp(11px, .94vw, 18px) / 1.3 var(--font);
+  letter-spacing: .08em;
+  text-align: left;
+  white-space: nowrap;
+}
+.fiber-choice span { margin-right: .38em; font-size: .91em; font-weight: 500; }
+.fiber-choice[aria-pressed="true"], .fiber-choice:hover { color: #fff; }
+.fiber-choice[aria-pressed="true"] span { color: #94e4e2; }
+.fiber-choice::before, .fiber-choice::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #4c626f;
+}
+.fiber-choice::after {
+  background: #a2e6e4;
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+.fiber-controls .fiber-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-radius: 50%;
+  border: 1px solid #a7bbc4b8;
+  background: #0c202f69;
+}
+.fiber-toggle:hover { border-color: #fff; }
+.fiber-toggle::before {
+  content: '';
+  width: 5px;
+  height: 13px;
+  border-inline: 2px solid currentColor;
+}
+.fiber-toggle.paused::before {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border: 7px solid transparent;
+  border-left: 11px solid currentColor;
+  border-right: 0;
+}
+
+@media (841px <= width <= 1100px) {
+  .hero.has-fibers { min-height: clamp(540px, 75svh, 665px); }
+}
+
+/* Position the photo between the introduction and the controls on phones. */
+@media (max-width: 840px) {
+  .hero.has-fibers {
+    --inset: clamp(18px, 5.6vw, 40px);
+    padding: clamp(26px, 6vw, 46px) 0 18px;
+    min-height: auto;
+  }
+  .has-fibers::before { display: none; }
+  .has-fibers .hero-content { margin: 0 var(--inset); max-width: none; }
+  .has-fibers .eyebrow { margin-bottom: 14px; }
+  .has-fibers .hero-copy { margin: 16px 0 18px; font-size: clamp(14px, 3.6vw, 17px); line-height: 1.65; }
+  html:lang(en) .hero.has-fibers h1 { font-size: clamp(22px, 6.3vw, 42px); }
+  .has-fibers .hero-cta { gap: 4px 15px; }
+  .has-fibers .hero-cta .button { min-height: 44px; padding: 11px 14px; gap: 10px; }
+  .has-fibers .fiber-stage {
+    position: relative;
+    overflow: hidden;
+    height: clamp(260px, 83vw, 470px);
+    margin-top: 6px;
+  }
+  .has-fibers .hero-art { object-position: 73% 50%; }
+  .fiber-stage::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(#061420 1%, #061420af 20%, transparent 46% 70%, #061420 100%);
+  }
+  .has-fibers .fiber-note {
+    top: auto;
+    left: var(--inset);
+    bottom: 74%;
+    padding-block: 8px;
+    font-size: clamp(17px, 4.5vw, 26px);
+  }
+  html:lang(en) .fiber-note { font-size: clamp(15px, 4vw, 24px); }
+  .fiber-controls:not([hidden]) { gap: clamp(10px, 4vw, 24px); margin: 0 var(--inset); }
+  .fiber-controls .fiber-choice {
+    width: auto;
+    flex: 1 1 0;
+    font-size: clamp(9px, 2.64vw, 14px);
+    letter-spacing: .055em;
+  }
+}
+@media (max-width: 420px) {
+  .has-fibers .hero-cta :is(.button, .text-link) { font-size: 12px; gap: 5px; }
+  .has-fibers .hero-cta .button { padding-inline: 10px; }
+}
+@media (max-width: 370px) {
+  .fiber-controls:not([hidden]) { gap: 10px; }
+  .fiber-choice span { margin-right: .1em; }
+}

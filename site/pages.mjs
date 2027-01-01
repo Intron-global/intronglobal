@@ -136,7 +136,7 @@ export function renderInquiryPrivacy(lang, copy) {
 export function renderPage({ page, lang, copy, homeTemplate, legacy = false }) {
   const home = page === 'index';
   const base = legacy ? './' : '../';
-  const styles = ['style', ...(!home ? ['subpage'] : []), ...(page === 'contact' ? ['contact-form'] : []), 'design'];
+  const styles = ['style', ...(!home ? ['subpage'] : []), ...(page === 'contact' ? ['contact-form'] : []), 'design', ...(home ? ['fiber-hero'] : [])];
   const number = ['about', 'materials', 'contact'].indexOf(page) + 1;
   const content = home ? homeTemplate.replace(/\{\{(photo:)?(\w+)\}\}/g, (_, photo, key) => {
     if (photo) return categoryPhoto(key, copy, base);
