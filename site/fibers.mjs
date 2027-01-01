@@ -1,18 +1,18 @@
 export const glass = 'glass-fiber-chopped-strands';
 export const carbon = 'carbon-fiber-chopped-strands';
 
-// Only publish source information already confirmed in the product catalogue.
-// Dimensions, grades and terms are buyer requirements, not stock specifications.
+// The 10 µm glass filament diameter is confirmed for supply. Ask buyers for
+// cut length and tolerances without implying any particular grade is in stock.
 export const fibers = {
   [glass]: {
     de: {
       title: 'Geschnittene Glasfasern',
-      searchTitle: 'Geschnittene Glasfasern aus Südkorea',
-      intro: 'INTRON GLOBAL liefert geschnittene Glasfasern von Owens Corning Korea zur Verstärkung von technischen Kunststoffen und Verbundwerkstoffen.',
+      searchTitle: 'Geschnittene Glasfasern mit 10 µm Filamentdurchmesser',
+      intro: 'Wir liefern geschnittene Glasfasern von Owens Corning Korea für technische Kunststoffe und Verbundwerkstoffe. Auch Fasern mit 10 µm Durchmesser sind lieferbar.',
       heading: 'Welche Glasfasern passen zu Ihrem Verfahren?',
       facts: [
         ['Kunststoff und Verfahren', 'Welchen Kunststoff verarbeiten Sie und mit welchem Verfahren? Falls Sie bereits geschnittene Glasfasern einsetzen, hilft uns die Typenbezeichnung oder das Datenblatt des bisherigen Produkts.'],
-        ['Schnittlänge und Durchmesser', 'Welche Schnittlänge (mm) und welchen Filamentdurchmesser (µm) benötigen Sie? Geben Sie bitte auch die zulässigen Toleranzen an, sofern Sie diese kennen.'],
+        ['Filamentdurchmesser 10 µm', 'Die 10 Mikrometer beziehen sich auf den Durchmesser der einzelnen Glasfilamente. Bitte geben Sie bei Ihrer Anfrage die gewünschte Schnittlänge in Millimetern und die zulässigen Toleranzen an.'],
         ['Schlichte', 'Die Schlichte ist eine dünne Beschichtung auf den Glasfilamenten. Welche Schlichte ist vorgeschrieben oder mit welcher Kunststoffmatrix muss sie verträglich sein?']
       ],
       request: 'Angebot für Glasfasern anfordern',
@@ -20,12 +20,12 @@ export const fibers = {
     },
     en: {
       title: 'Glass Fiber Chopped Strands',
-      searchTitle: 'Glass Fiber Chopped Strands Supplier in Korea',
-      intro: 'INTRON GLOBAL supplies glass fiber chopped strands made by Owens Corning Korea for reinforcement in engineering plastics and composites.',
+      searchTitle: 'Glass Fiber 10µm – Chopped Strands from Korea',
+      intro: 'INTRON GLOBAL supplies glass fiber chopped strands from Owens Corning Korea for engineering plastics and composites. We offer a 10 µm filament diameter.',
       heading: 'Which glass fibre grade fits your process?',
       facts: [
         ['Resin and process', 'Tell us which resin you use and how you process it. If you already use chopped glass fibre, include the current grade or a reference data sheet.'],
-        ['Strand dimensions', 'Specify the cut length in millimetres and filament diameter in micrometres. If either is flexible, give the acceptable range.'],
+        ['10 µm filament diameter', 'A request for “10 micron glass fiber” specifies a filament diameter of 10 micrometers (10 microns). Please list the cut length separately in millimeters and include any required tolerances.'],
         ['Sizing', 'Sizing is the surface treatment on the glass filaments. Include any sizing designation or resin compatibility requirement from your material specification.']
       ],
       request: 'Request a glass fiber quotation',
@@ -33,12 +33,12 @@ export const fibers = {
     },
     ko: {
       title: '유리섬유 촙드 스트랜드',
-      searchTitle: '유리섬유 촙드 스트랜드 공급 및 수출',
-      intro: '인트론글로벌은 Owens Corning Korea가 제조한 유리섬유 촙드 스트랜드를 엔지니어링 플라스틱과 복합소재용 보강재로 공급합니다.',
+      searchTitle: '직경 10마이크론 유리섬유 촙드 스트랜드 공급 및 수출',
+      intro: '인트론글로벌은 단섬유 직경 10 µm(10마이크론) 규격을 포함해 Owens Corning Korea의 유리섬유 촙드 스트랜드를 공급합니다. 엔지니어링 플라스틱과 복합소재의 보강재로 쓰입니다.',
       heading: '공정에 맞는 유리섬유를 찾을 때',
       facts: [
         ['적용 수지와 가공 방식', '사용하는 수지와 가공 방식을 알려주세요. 기존 제품의 등급이나 기술자료가 있으면 비교할 때 도움이 됩니다.'],
-        ['절단 길이와 섬유 직경', '절단 길이(mm)와 단섬유 직경(μm)을 알려주세요. 치수를 조정할 수 있다면 허용 범위도 적어주세요.'],
+        ['단섬유 직경 10 µm', '10마이크론은 유리섬유 한 가닥의 지름입니다. 견적을 요청하실 때는 원하는 절단 길이를 밀리미터(mm) 단위로 적어 주세요. 허용 오차가 정해져 있다면 함께 알려주세요.'],
         ['표면처리', '사이징은 유리섬유 표면에 입히는 처리제입니다. 규격서에 정해진 사이징 종류나 수지와의 상용성 조건이 있다면 함께 알려주세요.']
       ],
       request: '유리섬유 견적 문의',

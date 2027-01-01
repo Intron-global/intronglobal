@@ -152,6 +152,20 @@ test('검색 주소, 언어별 제품 링크, 이미지, 사이트맵이 실제 
         assert.match(html, /<h1 itemprop="name">.+<\/h1>/);
         assert.match(html, /class="button button-primary" href="contact.html"/);
         assert.doesNotMatch(html, /intro-scene\.js|fiber-hero\./);
+        if (file === 'glass-fiber-chopped-strands.html') {
+          const diameter = { ko: '10마이크론', en: 'Glass Fiber 10µm', de: '10 µm' }[lang];
+          assert.ok(html.match(/<title>([^<]+)<\/title>/)[1].includes(diameter));
+          assert.match(html, /<meta name="description" content="[^"]*10 µm/);
+          assert.match(html, /<p itemprop="description">[^<]*10 µm/);
+          assert.match(html, /<h3>[^<]*10 µm[^<]*<\/h3>/);
+          if (lang === 'en') {
+            for (const phrase of ['10 micron glass fiber', '10 microns', '10 micrometers']) {
+              assert.ok(html.includes(phrase), phrase);
+            }
+          }
+        } else {
+          assert.doesNotMatch(html, /10\s*µm|10마이크론|10-micron/i);
+        }
       }
     }
   }
