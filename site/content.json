@@ -149,10 +149,6 @@
     "networkEyebrow": "GLOBAL NETWORK",
     "networkTitle": "Connecting suppliers<br>and markets worldwide.",
     "networkIntro": "Our trading network connects suppliers and customers across the EU, UK, Turkey, the Middle East and Korea.",
-    "market1": "European market distribution",
-    "market2": "Eurasian industrial hub",
-    "market3": "Strategic regional supply",
-    "market4": "Headquarters & domestic distribution",
     "footerEyebrow": "TRADE INQUIRIES",
     "footerTitle": "Discuss your sourcing<br>and trade requirements.",
     "footerButton": "Contact our trading team <span>↗</span>",
@@ -171,7 +167,7 @@
       "equipment": "Industrial water treatment membrane frame cassette"
     },
     "networkLabel": "INTRON GLOBAL sales areas",
-    "mapAlt": "Trading network linking Korea with the EU and UK, Turkey and the Middle East",
+    "mapAlt": "Routes from Korea to the UK, the EU (Germany–Poland border), Turkey and the Middle East (UAE)",
     "homeTitle": "INTRON GLOBAL | Global Trading & Distribution",
     "about": {
       "label": "ABOUT INTRON",
@@ -419,10 +415,6 @@
     "networkEyebrow": "글로벌 네트워크",
     "networkTitle": "국내외 공급처와 시장을 잇는<br>글로벌 무역 네트워크",
     "networkIntro": "유럽·영국, 튀르키예, 중동, 한국을 잇는 네트워크를 바탕으로 제품을 조달하고 공급합니다.",
-    "market1": "유럽 시장 공급",
-    "market2": "유라시아 산업 거점",
-    "market3": "중동 주요 시장 공급",
-    "market4": "국내 본사 및 유통 거점",
     "footerEyebrow": "무역·거래 문의",
     "footerTitle": "제품 소싱·수출입 문의를<br>편하게 남겨 주세요.",
     "footerButton": "제품·거래 문의하기 <span>↗</span>",
@@ -441,7 +433,7 @@
       "equipment": "산업용 수처리 설비의 프레임 카세트"
     },
     "networkLabel": "인트론글로벌 주요 공급 지역",
-    "mapAlt": "유럽과 영국, 튀르키예, 중동, 한국의 실제 위치를 표시한 인트론글로벌 공급망 지도",
+    "mapAlt": "한국에서 영국, EU(독일·폴란드 국경), 튀르키예, 중동(UAE)으로 이어지는 공급망 지도",
     "homeTitle": "인트론글로벌 | 무역·수출입·유통",
     "about": {
       "label": "회사소개",

@@ -293,6 +293,7 @@ html:lang(ko) .sub-closing h2, html:lang(ko) .about-statement h2 { line-height: 
   }
   .routes-ready.visible .network-routes path:nth-child(2) { animation-duration: 1.7s; animation-delay: .24s; }
   .routes-ready.visible .network-routes path:nth-child(3) { animation-duration: 2s; animation-delay: .38s; }
+  .routes-ready.visible .network-routes path:nth-child(4) { animation-duration: 2.3s; animation-delay: .52s; }
   .routes-ready.visible .kr i::after {
     content: '';
     position: absolute;
@@ -321,9 +322,10 @@ html:lang(ko) .sub-closing h2, html:lang(ko) .about-statement h2 { line-height: 
   letter-spacing: .06em;
   text-shadow: 0 0 4px white, 0 0 2px white;
 }
-.map-plot .eu { --x: 807; --y: 173.2; }
+.map-plot .uk { --x: 795; --y: 166; }
+.map-plot .eu { --x: 850.005; --y: 165.905; }
 .map-plot .tr { --x: 930.3; --y: 228.1; }
-.map-plot .me { --x: 977.9; --y: 279.5; }
+.map-plot .me { --x: 1012; --y: 300; }
 .map-plot .kr { --x: 1281; --y: 241.1; }
 .map-plot .map-pin i {
   position: absolute;
@@ -336,15 +338,15 @@ html:lang(ko) .sub-closing h2, html:lang(ko) .about-statement h2 { line-height: 
 }
 .map-plot .kr i { box-shadow: 0 0 0 1px #467c7f, 0 0 0 5px #467c7f26; }
 .map-plot .map-pin b { position: absolute; white-space: nowrap; font-weight: 650; }
-.map-plot .eu b { right: 9px; bottom: 9px; }
+.map-plot .uk b { right: 9px; bottom: 9px; }
 .map-plot .tr b { right: 10px; top: 5px; }
+.map-plot .eu b,
 .map-plot .me b { left: 0; top: 12px; transform: translateX(-50%); }
 .map-plot .kr b { left: 0; top: 14px; transform: translateX(-30%); }
-.market-list { gap: 28px; }
+.market-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
 .market-list div { padding-top: 21px; }
 .market-list span { font-size: 10px; }
 .market-list b { font-size: clamp(13px, .8vw, 18px); font-weight: 600; }
-.market-list p { font-size: clamp(13px, .8vw, 18px); line-height: 1.7; }
 
 .footer.footer-rich { padding: 0 var(--gutter); background: #182b32; color: #c2ccce; }
 .footer-rich .footer-top { min-height: 245px; gap: 40px; border-color: #ffffff21; }
@@ -474,7 +476,9 @@ html:lang(en) :is(.portfolio-card li, .solution-card li, .heading-side) { text-w
   .principle-no { right: 18px; }
   .principle h3 { font-size: 16px; }
   .principle p { font-size: 14px; }
+  .world-map.generated-map { aspect-ratio: 2.4; }
   .market-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .market-list > :last-child { grid-column: 1 / -1; }
   .fact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .fact-grid h3 { font-size: 16px; margin-top: 24px; }
   .fact-grid p { font-size: 14px; }
@@ -554,10 +558,11 @@ html:lang(en) :is(.portfolio-card li, .solution-card li, .heading-side) { text-w
   .network { padding-top: 38px; }
   .world-map.generated-map { aspect-ratio: 1.95; margin: 22px 0; }
   .network-routes { stroke-width: 2; }
+  .generated-map .map-plot .map-pin { font-size: clamp(11px, 3.25vw, 14px); }
   .map-plot .map-pin i { width: 8px; height: 8px; }
-  .map-plot .eu b { right: auto; left: -7px; bottom: 13px; transform: translateX(-50%); }
+  .map-plot .uk b { right: 5px; bottom: 10px; }
   .market-list { gap: 20px; }
-  .market-list b, .market-list p { font-size: 13px; }
+  .market-list b { font-size: 13px; }
   .footer-rich .footer-top h2 { font-size: clamp(28px, 7vw, 35px); }
   .footer.footer-rich .footer-bottom { grid-template-columns: 1fr; padding: 32px 0; gap: 22px; font-size: 13px; }
   .footer-rich .to-top { grid-column: auto; justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }

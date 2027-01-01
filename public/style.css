@@ -138,7 +138,6 @@ body { margin:0; background:#fff; color:var(--ink); font-family:var(--font); fon
 .market-list div { padding:17px 0; border-top:1px solid var(--line); }
 .market-list span { color:#91a0b1; font:500 9px var(--mono); margin-right:7px; }
 .market-list b { font-size:13px; }
-.market-list p { font-size:11px; color:var(--muted); margin:8px 0 0; }
 .contact { padding:120px 24px 125px; position:relative; isolation:isolate; overflow:hidden; text-align:center; background:linear-gradient(125deg,#101b31,#0f3654); color:#fff; }
 .contact-glow { position:absolute; width:700px; height:440px; background:radial-gradient(ellipse,rgba(0,167,238,.44),transparent 68%); bottom:-260px; left:50%; transform:translateX(-50%); z-index:-1; }
 .contact h2 { font-size:clamp(40px,5vw,72px); }
@@ -198,5 +197,4 @@ body { margin:0; background:#fff; color:var(--ink); font-family:var(--font); fon
 :where(html.localized) .hero-copy { font-size:18px; }
 :where(html.localized) .hero-stats p, :where(html.localized) .principle p, :where(html.localized) .market-list b { font-size:14px; }
 :where(html.localized) .about-copy, :where(html.localized) .heading-side, :where(html.localized) .contact-copy { font-size:16px; }
-:where(html.localized) .market-list p { font-size:12px; }
 :where(html.localized) .footer-rich .footer-bottom { font-size:12px; }
