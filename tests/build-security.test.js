@@ -66,6 +66,12 @@ test('모든 게시 HTML에 리소스보다 앞선 CSP와 referrer 정책을 넣
   assert.ok(pages.some(file => file.endsWith('contact.html')));
   for (const file of pages) {
     const html = await readFile(file, 'utf8');
+    assert.doesNotMatch(html, /schema\.org\/Product\b|"@type"\s*:\s*"Product"/i, file);
+    if (file.endsWith('-fiber-chopped-strands.html')) {
+      assert.match(html, /<main>[^]*?<h1>[^<]+<\/h1><p>[^<]+<\/p>/, file);
+      assert.doesNotMatch(html.match(/<main>[^]*?<\/main>/)[0], /\b(?:itemprop|itemscope|itemtype)\b/i, file);
+      assert.ok(html.includes('itemtype="https://schema.org/Organization"'), file);
+    }
     const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
     assert.ok(head, file);
     assert.match(head, /^\s*<meta\b[^>]*charset[^>]*>\s*<meta http-equiv="Content-Security-Policy"/i, file);
@@ -148,15 +154,13 @@ test('검색 주소, 언어별 제품 링크, 이미지, 사이트맵이 실제 
       titles.add(html.match(/<title>([^<]+)<\/title>/)[1]);
       if (products.includes(file)) {
         for (const parent of [home, materials]) assert.ok(parent.includes('href="' + file + '"'));
-        assert.ok(html.includes('itemtype="https://schema.org/Product"'));
-        assert.match(html, /<h1 itemprop="name">.+<\/h1>/);
         assert.match(html, /class="button button-primary" href="contact.html"/);
         assert.doesNotMatch(html, /intro-scene\.js|fiber-hero\./);
         if (file === 'glass-fiber-chopped-strands.html') {
           const diameter = { ko: '10마이크론', en: 'Glass Fiber 10µm', de: '10 µm' }[lang];
           assert.ok(html.match(/<title>([^<]+)<\/title>/)[1].includes(diameter));
           assert.match(html, /<meta name="description" content="[^"]*10 µm/);
-          assert.match(html, /<p itemprop="description">[^<]*10 µm/);
+          assert.match(html, /<\/h1><p>[^<]*10 µm/);
           assert.match(html, /<h3>[^<]*10 µm[^<]*<\/h3>/);
           if (lang === 'en') {
             const body = html.match(/<main\b[^>]*>([\s\S]+?)<\/main>/)[1].toLowerCase();

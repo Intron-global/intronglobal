@@ -168,7 +168,7 @@ export function renderPage({ page, lang, locale = lang, copy, homeTemplate, lega
     if (typeof copy[key] !== 'string') throw new Error(`Missing ${lang} home text: ${key}`);
     return copy[key];
   }) : `<section class="sub-hero"><div><p class="eyebrow light">${detail.label ?? copy.materials.label}</p>
-    <h1${product ? ' itemprop="name"' : ''}>${detail.title}</h1><p${product ? ' itemprop="description"' : ''}>${detail.intro}</p></div>
+    <h1>${detail.title}</h1><p>${detail.intro}</p></div>
     ${legacy ? `<span class="sub-page-index">0${number}</span>` : ''}</section>
     ${product ? fiberDetails(page, lang, copy) : subpages[page](copy, base, locale)}`;
   return `<!doctype html>
@@ -185,7 +185,7 @@ export function renderPage({ page, lang, locale = lang, copy, homeTemplate, lega
 <script${home ? ` data-scene-src="${base}intro-scene.js"` : ' defer'} src="${base}intro.js"></script>
 <div class="site-shell${home ? '' : ' sub-shell'}"${home ? '' : ' id="top"'}>
   ${header(copy, page, locale, base)}
-  <main${product ? ' itemscope itemtype="https://schema.org/Product"' : ''}>${content}</main>
+  <main>${content}</main>
   ${footer(copy, page, base, legacy)}
 </div>
 ${page === 'contact' ? `<script src="${base}contact-api.js"></script>` : ''}
