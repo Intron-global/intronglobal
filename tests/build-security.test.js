@@ -102,6 +102,60 @@ test('모든 게시 HTML에 리소스보다 앞선 CSP와 referrer 정책을 넣
   }
 });
 
+test('검색 주소, 언어별 제품 링크, 이미지, 사이트맵이 실제 빌드와 일치한다', async context => {
+  const output = await buildFixture(context);
+  const read = file => readFile(path.join(output, file), 'utf8');
+  const origin = 'https://www.intronglobal.co.kr';
+  const robots = await read('robots.txt');
+  for (const home of ['index.html', 'en/index.html', 'ko/index.html']) {
+    assert.match(await read(home), /<meta name="google-site-verification" content="[\w-]+">/);
+  }
+  assert.ok(robots.includes('Sitemap: ' + origin + '/sitemap.xml'));
+  assert.doesNotMatch(robots, /Disallow:\s*\//i);
+  const xml = await read('sitemap.xml');
+  const pages = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  assert.equal(pages.length, 12);
+  const images = new Set([...xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m => m[1]));
+  assert.equal(images.size, 4);
+  const titles = new Set();
+  const products = ['glass-fiber-chopped-strands.html', 'carbon-fiber-chopped-strands.html'];
+  for (const lang of ['ko', 'en']) {
+    const home = await read(lang + '/index.html');
+    const materials = await read(lang + '/materials.html');
+    for (const image of images) {
+      assert.ok(image.startsWith(origin + '/assets/'));
+      const asset = image.slice(origin.length + 1);
+      assert.ok(materials.includes('src="../' + asset + '"'));
+      await readFile(path.join(output, asset));
+    }
+    for (const file of ['', 'about.html', 'materials.html', 'contact.html', ...products]) {
+      const href = origin + '/' + lang + '/' + file;
+      assert.ok(pages.includes(href));
+      const html = await read(lang + '/' + (file || 'index.html'));
+      assert.equal(html.match(/rel="canonical"/g)?.length, 1);
+      assert.ok(html.includes('rel="canonical" href="' + href + '"'));
+      for (const code of ['ko', 'en', 'x-default']) {
+        const alternate = origin + '/' + (code === 'ko' ? 'ko' : 'en') + '/' + file;
+        assert.ok(html.includes('hreflang="' + code + '" href="' + alternate + '"'));
+      }
+      assert.match(html, /<meta name="description" content="[^"]+">/);
+      assert.doesNotMatch(html, /noindex/i);
+      titles.add(html.match(/<title>([^<]+)<\/title>/)[1]);
+      if (products.includes(file)) {
+        for (const parent of [home, materials]) assert.ok(parent.includes('href="' + file + '"'));
+        assert.ok(html.includes('itemtype="https://schema.org/Product"'));
+        assert.match(html, /<h1 itemprop="name">.+<\/h1>/);
+        assert.match(html, /class="button button-primary" href="contact.html"/);
+        assert.doesNotMatch(html, /intro-scene\.js|fiber-hero\./);
+      }
+    }
+  }
+  assert.equal(titles.size, pages.length);
+  for (const file of ['materials.html', 'about.html', 'contact.html']) {
+    assert.ok((await read(file)).includes('rel="canonical" href="' + origin + '/en/' + file + '"'));
+  }
+});
+
 test('외부 프레임에서 화면과 문의 입력을 차단하고 일반 창은 그대로 표시한다', async () => {
   const guard = await readFile(path.join(source, 'public/frame-guard.js'), 'utf8');
   const contact = await readFile(path.join(source, 'public/contact-api.js'), 'utf8');

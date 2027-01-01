@@ -1,5 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 
+.fiber-link { color: inherit; text-decoration: none; }
+.fiber-link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .22em; }
+.fiber-details .fact-grid p { max-width: 46ch; font-size: var(--body-size); }
+.fiber-links { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; margin-top: 32px; }
+.fiber-links .text-link { max-width: 100%; white-space: normal; }
+
 .hero .hero-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
 .hero:before { content:''; position:absolute; inset:0; background:linear-gradient(90deg,rgba(8,19,37,.2) 0%,rgba(8,19,37,.08) 45%,rgba(3,19,36,.08) 100%); z-index:1; pointer-events:none; }
 .hero-content,.hero-stats,.scroll-prompt { position:relative; z-index:2; }

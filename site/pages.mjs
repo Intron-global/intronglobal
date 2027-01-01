@@ -1,3 +1,6 @@
+import { glass, carbon, fibers, fiberDetails } from './fibers.mjs';
+import { origin, searchHead } from './search.mjs';
+
 const pageNames = { about: 'navAbout', materials: 'navSolutions', contact: 'navContact' };
 
 function brand(copy, home, base, footer = false) {
@@ -33,7 +36,10 @@ function footer(copy, page, base, legacy) {
     <a class="button button-primary" href="contact.html">${copy.footerButton}</a></div>` : '';
   return `<footer class="footer footer-rich" id="footer-contact">${cta}
     <div class="footer-bottom">${brand(copy, home, base, true)}
-      <div class="footer-company"><strong>INTRON GLOBAL CO., LTD.</strong><br>${copy.footerBusiness}<br>${copy.footerAddress}
+      <div class="footer-company" itemscope itemtype="https://schema.org/Organization">
+        <link itemprop="url" href="${origin}/">
+        <link itemprop="logo" href="${origin}/assets/intron-logo-vertical-black.jpeg">
+        <strong itemprop="name">INTRON GLOBAL CO., LTD.</strong><br>${copy.footerBusiness}<br><span itemprop="address">${copy.footerAddress}</span>
         <small class="footer-copyright">© <span id="year"></span> INTRON GLOBAL CO., LTD.</small>
       </div>
       ${legacy ? '<div class="footer-contact"><a href="mailto:intronglobal.info@gmail.com">intronglobal.info@gmail.com</a><br>FAX. 0504-423-5748</div>' : ''}
@@ -52,7 +58,7 @@ function about(copy) {
     <a class="button button-primary" href="materials.html">${copy.navSolutions} <span>↗</span></a></div></section>`;
 }
 
-const categoryImages = {
+export const categoryImages = {
   fibers: 'glass-carbon-fibers-resins.webp',
   resins: 'engineering-resins.webp',
   additives: 'additives-modifiers.webp',
@@ -66,13 +72,21 @@ function categoryPhoto(category, copy, base) {
   return `<img class="category-photo photo-${category}" src="${base}assets/${file}" alt="${alt}" loading="lazy" decoding="async">`;
 }
 
+function fiberLink(slug, item, prefix = '') {
+  const [name, source] = item.split(' <span');
+  return `<a class="fiber-link" href="${prefix}${slug}.html">${name}</a>${source ? ' <span' + source : ''}`;
+}
+
 function materials(copy, base) {
   const d = copy.materials;
   const cards = d.groups.map(([category, title, description, items], i) => `<article class="portfolio-card" id="${category}">
     ${categoryPhoto(category, copy, base)}
     <div class="portfolio-copy">
       <span>0${i + 1}</span><p class="eyebrow">${title}</p><h2>${description}</h2>
-      <ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>
+      <ul>${items.map((item, index) => {
+        const slug = category === 'fibers' && [glass, carbon][index];
+        return `<li>${slug ? fiberLink(slug, item, base === './' ? 'en/' : '') : item}</li>`;
+      }).join('')}</ul>
     </div></article>`).join('\n');
   return `<section class="sub-content portfolio-grid">${cards}</section>
     <section class="sub-closing"><p class="eyebrow">INTRON GLOBAL</p><h2>${d.afterTitle}</h2><p>${d.after}</p>
@@ -115,7 +129,7 @@ export function renderInquiryPrivacy(lang, copy) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${notice.title} | INTRON GLOBAL</title>
+  ${searchHead('privacy', lang, copy)}
   <link rel="icon" href="../assets/favicon.png">
   <link rel="stylesheet" href="../mail-service.css">
 </head>
@@ -138,23 +152,26 @@ export function renderPage({ page, lang, copy, homeTemplate, legacy = false }) {
   const base = legacy ? './' : '../';
   const styles = ['style', ...(!home ? ['subpage'] : []), ...(page === 'contact' ? ['contact-form'] : []), 'design', ...(home ? ['fiber-hero'] : [])];
   const number = ['about', 'materials', 'contact'].indexOf(page) + 1;
+  const product = fibers[page]?.[lang];
+  const detail = product ?? copy[page];
   const content = home ? homeTemplate.replace(/\{\{(photo:)?(\w+)\}\}/g, (_, photo, key) => {
     if (photo) return categoryPhoto(key, copy, base);
     if (key === 'base') return base;
+    if (key === 'solution1Item1') return fiberLink(glass, copy[key]);
+    if (key === 'solution1Item2') return fiberLink(carbon, copy[key]);
     if (typeof copy[key] !== 'string') throw new Error(`Missing ${lang} home text: ${key}`);
     return copy[key];
-  }) : `<section class="sub-hero"><div><p class="eyebrow light">${copy[page].label}</p>
-    <h1>${copy[page].title}</h1><p>${copy[page].intro}</p></div>
+  }) : `<section class="sub-hero"><div><p class="eyebrow light">${detail.label ?? copy.materials.label}</p>
+    <h1${product ? ' itemprop="name"' : ''}>${detail.title}</h1><p${product ? ' itemprop="description"' : ''}>${detail.intro}</p></div>
     ${legacy ? `<span class="sub-page-index">0${number}</span>` : ''}</section>
-    ${subpages[page](copy, base, lang)}`;
+    ${product ? fiberDetails(page, lang, copy) : subpages[page](copy, base, lang)}`;
   return `<!doctype html>
 <html lang="${lang}"${legacy ? '' : ' class="localized"'}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="${home ? copy.aboutLead : copy[page].description ?? copy[page].intro}">
+  ${searchHead(page, lang, copy)}
   ${page === 'contact' ? '<meta name="contact-api-endpoint" content="https://intronglobal.dlwnsdn0825.workers.dev/api/contact">\n  <meta name="turnstile-site-key" content="0x4AAAAAAFjywf3QmdMdLC9p">' : ''}
-  <title>${home ? copy.homeTitle : copy[pageNames[page]] + ' | INTRON GLOBAL'}</title>
   <link rel="icon" type="image/png" href="${base}assets/favicon.png">
   ${styles.map(name => `<link rel="stylesheet" href="${base}${name}.css">`).join('\n  ')}
 </head>
@@ -162,7 +179,7 @@ export function renderPage({ page, lang, copy, homeTemplate, legacy = false }) {
 <script${home ? ` data-scene-src="${base}intro-scene.js"` : ' defer'} src="${base}intro.js"></script>
 <div class="site-shell${home ? '' : ' sub-shell'}"${home ? '' : ' id="top"'}>
   ${header(copy, page, lang, base)}
-  <main>${content}</main>
+  <main${product ? ' itemscope itemtype="https://schema.org/Product"' : ''}>${content}</main>
   ${footer(copy, page, base, legacy)}
 </div>
 ${page === 'contact' ? `<script src="${base}contact-api.js"></script>` : ''}

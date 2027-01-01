@@ -3,7 +3,8 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
-import { renderInquiryPrivacy, renderPage } from '../site/pages.mjs';
+import { categoryImages, renderInquiryPrivacy, renderPage } from '../site/pages.mjs';
+import { corePages, languages, origin, searchPages, siteMap } from '../site/search.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
@@ -35,18 +36,21 @@ function protectHtml(html, file) {
   const opening = html.match(/<head\b[^>]*>\s*(?:<meta\b[^>]*\bcharset\s*=\s*[^>]+>\s*)?/i);
   if (!opening) throw new Error(`Missing HTML head: ${file}`);
   const guard = path.posix.relative(path.posix.dirname(file), 'frame-guard.js');
-  return html.replace(opening[0], `${opening[0]}${securityMeta}\n  <script src="${guard}"></script>\n  `);
+  const verification = path.posix.basename(file) === 'index.html'
+    ? '<meta name="google-site-verification" content="L_m2B5weEBujbRgmj63JWggZfWmbs-VHI0vBZ7IVnGM">\n  '
+    : '';
+  return html.replace(opening[0], `${opening[0]}${securityMeta}\n  ${verification}<script src="${guard}"></script>\n  `);
 }
 
 const homeTemplate = await readFile(path.join(root, 'site/home.html'), 'utf8');
 const content = JSON.parse(await readFile(path.join(root, 'site/content.json'), 'utf8'));
 const pages = new Map();
-for (const lang of ['en', 'ko']) {
+for (const lang of languages) {
   pages.set(`${lang}/privacy.html`, renderInquiryPrivacy(lang, content[lang]));
-  for (const page of ['index', 'about', 'materials', 'contact']) {
+  for (const page of searchPages) {
     const options = { page, lang, copy: content[lang], homeTemplate };
     pages.set(`${lang}/${page}.html`, renderPage(options));
-    if (lang === 'en' && page !== 'index') {
+    if (lang === 'en' && corePages.includes(page) && page !== 'index') {
       pages.set(`${page}.html`, renderPage({ ...options, legacy: true }));
     }
   }
@@ -55,6 +59,8 @@ for (const lang of ['en', 'ko']) {
 // Only the generated dist directory is published.
 await rm(output, { recursive: true, force: true });
 await cp(path.join(root, 'public'), output, { recursive: true });
+await writeFile(path.join(output, 'sitemap.xml'), siteMap(categoryImages));
+await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 // Keep Three.js out of the normal page scripts. Only a first visit requests it.
 const threeLicense = await readFile(new URL('../LICENSE', import.meta.resolve('three')), 'utf8');
 await build({
