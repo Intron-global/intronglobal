@@ -245,9 +245,7 @@ html:lang(ko) .sub-closing h2, html:lang(ko) .about-statement h2 { line-height: 
   margin-top: 5px;
   padding: 4px 10px;
   border-left: 2px solid var(--blue);
-  background: #e7f2f1;
   color: #1d5158;
-  font-weight: 700;
   line-height: 1.5;
   text-wrap: balance;
 }

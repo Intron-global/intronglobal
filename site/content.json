@@ -130,8 +130,8 @@
     "solution1Tag": "MATERIALS",
     "solution1Title": "Glass fibers,<br>carbon fibers &amp; resins",
     "solution1Summary": "We supply reinforcement fibers and resins for engineering plastics and composites.",
-    "solution1Item1": "Glass fiber chopped strands",
-    "solution1Item2": "Carbon fiber chopped strands <strong class=\"fiber-source\">Made with tow from Toray Korea</strong>",
+    "solution1Item1": "Glass fiber chopped strands <span class=\"fiber-source\">Made by Owens Corning Korea</span>",
+    "solution1Item2": "Carbon fiber chopped strands <span class=\"fiber-source\">Made with tow from Toray Korea</span>",
     "solution1Item3": "PA, PP, PC, POM, EVA & recycled resins",
     "solution2Tag": "PERFORMANCE",
     "solution2Title": "Additives<br>&amp; modifiers",
@@ -205,8 +205,8 @@
           "GLASS & CARBON FIBERS",
           "We source and distribute high-strength reinforcement materials for engineering plastics and composites.",
           [
-            "Glass fiber chopped strands",
-            "Carbon fiber chopped strands for thermoplastics <strong class=\"fiber-source\">Made with carbon fiber tow from Toray Advanced Materials Korea</strong>"
+            "Glass fiber chopped strands <span class=\"fiber-source\">Made by Owens Corning Korea</span>",
+            "Carbon fiber chopped strands for thermoplastics <span class=\"fiber-source\">Made with carbon fiber tow from Toray Advanced Materials Korea</span>"
           ]
         ],
         [
@@ -400,8 +400,8 @@
     "solution1Tag": "소재",
     "solution1Title": "유리섬유·탄소섬유·레진",
     "solution1Summary": "복합소재용 보강섬유와 엔지니어링 레진, 재생 레진을 공급합니다.",
-    "solution1Item1": "유리섬유 촙드 스트랜드",
-    "solution1Item2": "탄소섬유 촙드 스트랜드 <strong class=\"fiber-source\">Toray Korea 원사 사용</strong>",
+    "solution1Item1": "유리섬유 촙드 스트랜드 <span class=\"fiber-source\">Owens Corning Korea 제조</span>",
+    "solution1Item2": "탄소섬유 촙드 스트랜드 <span class=\"fiber-source\">Toray Korea 원사 사용</span>",
     "solution1Item3": "PA, PP, PC, POM, EVA 및 재생 레진",
     "solution2Tag": "기능성 첨가제",
     "solution2Title": "첨가제·개질제",
@@ -475,8 +475,8 @@
           "유리섬유·탄소섬유",
           "엔지니어링 플라스틱과 복합소재에 사용하는 고강도 보강 소재를 소싱·유통합니다.",
           [
-            "유리섬유 촙드 스트랜드",
-            "열가소성 수지용 탄소섬유 촙드 스트랜드 <strong class=\"fiber-source\">도레이첨단소재(Toray Korea) 원사 사용</strong>"
+            "유리섬유 촙드 스트랜드 <span class=\"fiber-source\">Owens Corning Korea 제조</span>",
+            "열가소성 수지용 탄소섬유 촙드 스트랜드 <span class=\"fiber-source\">도레이첨단소재(Toray Korea) 원사 사용</span>"
           ]
         ],
         [
