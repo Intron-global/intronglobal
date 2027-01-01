@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +11,8 @@ const run = promisify(execFile);
 const source = fileURLToPath(new URL('../', import.meta.url));
 
 async function buildFixture(context, modify = async () => {}) {
-  const temporaryParent = path.resolve(os.tmpdir());
+  // The isolated build needs to resolve the installed bundler and Three.js.
+  const temporaryParent = path.join(source, 'node_modules');
   const root = await mkdtemp(path.join(temporaryParent, 'intron-security-build-'));
   context.after(async () => {
     // Refuse recursive cleanup unless this is the directory allocated above.
@@ -47,6 +47,15 @@ test('모든 게시 HTML에 리소스보다 앞선 CSP와 referrer 정책을 넣
     await writeFile(path.join(root, 'public/nested/static.html'), '<!doctype html><html><head><meta charset="utf-8"><title>Nested static page</title></head><body></body></html>');
   });
   const pages = await htmlFiles(output);
+  const scene = await readFile(path.join(output, 'intro-scene.js'), 'utf8');
+  assert.match(scene, /three\.js authors/);
+  for (const lang of ['en', 'ko']) {
+    const home = await readFile(path.join(output, lang, 'index.html'), 'utf8');
+    assert.match(home, /data-scene-src="\.\.\/intro-scene\.js\?v=[0-9a-f]{12}"/);
+    assert.doesNotMatch(home, /<script\s+src="[^"]*intro-scene\.js/);
+    const other = await readFile(path.join(output, lang, 'about.html'), 'utf8');
+    assert.doesNotMatch(other, /intro-scene\.js/);
+  }
   assert.ok(pages.some(file => file.endsWith('static.html')));
   assert.ok(pages.some(file => file.endsWith('contact.html')));
   for (const file of pages) {

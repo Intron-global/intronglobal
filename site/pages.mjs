@@ -119,7 +119,7 @@ export function renderInquiryPrivacy(lang, copy) {
   <link rel="icon" href="../assets/favicon.png">
   <link rel="stylesheet" href="../mail-service.css">
 </head>
-<body><main class="inquiry-privacy">
+<body><script defer src="../intro.js"></script><main class="inquiry-privacy">
   <nav><a href="contact.html">← ${copy.navContact}</a>
     <a href="../${otherLang}/privacy.html" hreflang="${otherLang}" lang="${otherLang}">${otherLang === 'en' ? 'English' : '한국어'}</a></nav>
   <h1>${notice.title}</h1>
@@ -158,7 +158,9 @@ export function renderPage({ page, lang, copy, homeTemplate, legacy = false }) {
   <link rel="icon" type="image/png" href="${base}assets/favicon.png">
   ${styles.map(name => `<link rel="stylesheet" href="${base}${name}.css">`).join('\n  ')}
 </head>
-<body data-page="${page}"><div class="site-shell${home ? '' : ' sub-shell'}"${home ? '' : ' id="top"'}>
+<body data-page="${page}">
+<script${home ? ` data-scene-src="${base}intro-scene.js"` : ' defer'} src="${base}intro.js"></script>
+<div class="site-shell${home ? '' : ' sub-shell'}"${home ? '' : ' id="top"'}>
   ${header(copy, page, lang, base)}
   <main>${content}</main>
   ${footer(copy, page, base, legacy)}

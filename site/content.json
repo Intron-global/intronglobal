@@ -116,7 +116,7 @@
     "principle1Title": "Quality-led sourcing",
     "principle1Copy": "Products sourced to meet global quality standards",
     "principle2Title": "Manufacturer network",
-    "principle2Copy": "OCF, Lotte Chem, Samyang EP, Formosa, Nan Ya and more",
+    "principle2Copy": "Lotte Chem, Samyang EP, Formosa, Nan Ya and more",
     "principle3Title": "Sustainable sourcing",
     "principle3Copy": "Recycled resins & PFAS-free solutions",
     "solutionsEyebrow": "PRODUCTS WE TRADE",
@@ -125,8 +125,8 @@
     "solution1Tag": "MATERIALS",
     "solution1Title": "Glass fibers,<br>carbon fibers &amp; resins",
     "solution1Summary": "We supply reinforcement fibers and resins for engineering plastics and composites.",
-    "solution1Item1": "OCF glass fiber chopped strands",
-    "solution1Item2": "Carbon fiber chopped strands",
+    "solution1Item1": "Glass fiber chopped strands",
+    "solution1Item2": "Carbon fiber chopped strands <strong class=\"fiber-source\">Made with tow from Toray Korea</strong>",
     "solution1Item3": "PA, PP, PC, POM, EVA & recycled resins",
     "solution2Tag": "PERFORMANCE",
     "solution2Title": "Additives<br>&amp; modifiers",
@@ -180,7 +180,7 @@
         ],
         [
           "MANUFACTURER NETWORK",
-          "OCF, Lotte Chem, Samyang EP, Formosa, Nan Ya and more"
+          "Lotte Chem, Samyang EP, Formosa, Nan Ya and more"
         ],
         [
           "GLOBAL REACH",
@@ -200,9 +200,8 @@
           "GLASS & CARBON FIBERS",
           "We source and distribute high-strength reinforcement materials for engineering plastics and composites.",
           [
-            "OCF glass fiber chopped strands made in Korea",
-            "Carbon fiber chopped strands for thermoplastics",
-            "OCF quality control technology and FTA certified export"
+            "Glass fiber chopped strands",
+            "Carbon fiber chopped strands for thermoplastics <strong class=\"fiber-source\">Made with carbon fiber tow from Toray Advanced Materials Korea</strong>"
           ]
         ],
         [
@@ -382,7 +381,7 @@
     "principle1Title": "품질을 확인한 제품 공급",
     "principle1Copy": "글로벌 품질 기준에 맞는 제품 조달",
     "principle2Title": "국내외 제조사 네트워크",
-    "principle2Copy": "OCF, 롯데케미칼, 삼양EP, 포모사, 난야 등",
+    "principle2Copy": "롯데케미칼, 삼양EP, 포모사, 난야 등",
     "principle3Title": "친환경 제품 소싱",
     "principle3Copy": "재생 레진과 PFAS-free 솔루션",
     "solutionsEyebrow": "주요 취급품목",
@@ -391,8 +390,8 @@
     "solution1Tag": "소재",
     "solution1Title": "유리섬유·탄소섬유·레진",
     "solution1Summary": "복합소재용 보강섬유와 엔지니어링 레진, 재생 레진을 공급합니다.",
-    "solution1Item1": "OCF 유리섬유 촙드 스트랜드",
-    "solution1Item2": "탄소섬유 촙드 스트랜드",
+    "solution1Item1": "유리섬유 촙드 스트랜드",
+    "solution1Item2": "탄소섬유 촙드 스트랜드 <strong class=\"fiber-source\">Toray Korea 원사 사용</strong>",
     "solution1Item3": "PA, PP, PC, POM, EVA 및 재생 레진",
     "solution2Tag": "기능성 첨가제",
     "solution2Title": "첨가제·개질제",
@@ -446,7 +445,7 @@
         ],
         [
           "국내외 제조사 네트워크",
-          "OCF, 롯데케미칼, 삼양EP, 포모사, 난야 등"
+          "롯데케미칼, 삼양EP, 포모사, 난야 등"
         ],
         [
           "글로벌 네트워크",
@@ -466,9 +465,8 @@
           "유리섬유·탄소섬유",
           "엔지니어링 플라스틱과 복합소재에 사용하는 고강도 보강 소재를 소싱·유통합니다.",
           [
-            "국내 생산 OCF 유리섬유 촙드 스트랜드",
-            "열가소성 수지용 탄소섬유 촙드 스트랜드",
-            "OCF 품질관리 기술 및 FTA 인증 수출"
+            "유리섬유 촙드 스트랜드",
+            "열가소성 수지용 탄소섬유 촙드 스트랜드 <strong class=\"fiber-source\">도레이첨단소재(Toray Korea) 원사 사용</strong>"
           ]
         ],
         [

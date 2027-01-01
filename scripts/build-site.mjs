@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
 import { renderInquiryPrivacy, renderPage } from '../site/pages.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -54,6 +55,14 @@ for (const lang of ['en', 'ko']) {
 // Only the generated dist directory is published.
 await rm(output, { recursive: true, force: true });
 await cp(path.join(root, 'public'), output, { recursive: true });
+// Keep Three.js out of the normal page scripts. Only a first visit requests it.
+const threeLicense = await readFile(new URL('../LICENSE', import.meta.resolve('three')), 'utf8');
+await build({
+  entryPoints: [path.join(root, 'site/intro-scene.js')],
+  outfile: path.join(output, 'intro-scene.js'),
+  bundle: true, format: 'iife', globalName: 'IntronIntro', minify: true, target: 'es2020',
+  banner: { js: '/*!\n' + threeLicense + '\n*/' }
+});
 async function collectStaticPages(directory = output) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
@@ -69,7 +78,7 @@ const hashes = new Map();
 for (const [file, html] of pages) {
   const directory = path.dirname(path.join(output, file));
   let versioned = protectHtml(html, file);
-  for (const [attribute, name, url] of versioned.matchAll(/\b(href|src)="([^"]+?\.(?:css|js))(?:\?[^"]*)?"/g)) {
+  for (const [attribute, name, url] of versioned.matchAll(/\b(href|src|data-scene-src)="([^"]+?\.(?:css|js))(?:\?[^"]*)?"/g)) {
     if (/^(?:[a-z]+:|\/\/)/i.test(url)) continue;
     const asset = url.startsWith('/') ? path.join(output, url) : path.resolve(directory, url);
     if (path.relative(output, asset).startsWith('..')) throw new Error(`Invalid asset path: ${url}`);

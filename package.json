@@ -12,7 +12,9 @@
     "gmail:connect": "node scripts/gmail-connect.mjs"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "miniflare": "5.20261217.1",
+    "three": "0.188.0",
     "wrangler": "4.176.2"
   }
 }

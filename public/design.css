@@ -26,6 +26,15 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
 a:focus-visible, button:focus-visible { outline: 2px solid #30869b; outline-offset: 6px; }
 button { font-family: var(--font); }
 .site-shell { overflow: clip; }
+.brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, #09203a, #030914 76%);
+  cursor: pointer;
+}
 img, svg { max-width: 100%; }
 .hero-content, .about-layout > *, .principles > *, .solution-list > *,
 .market-list > *, .footer-bottom > *,
@@ -230,6 +239,18 @@ html:lang(ko) .sub-closing h2, html:lang(ko) .about-statement h2 { line-height: 
 .solution-card li { position: relative; color: #53656a; padding-left: 14px; }
 .solution-card li + li { margin-top: 9px; }
 .solution-card li::before { content: '•'; position: absolute; left: 0; color: #5a919a; }
+.fiber-source {
+  display: block;
+  width: fit-content;
+  margin-top: 5px;
+  padding: 4px 10px;
+  border-left: 2px solid var(--blue);
+  background: #e7f2f1;
+  color: #1d5158;
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: balance;
+}
 .network { padding-top: 56px; padding-bottom: 100px; }
 .world-map.generated-map {
   width: 100%;
@@ -583,6 +604,7 @@ html:lang(en) :is(.portfolio-card li, .solution-card li, .heading-side) { text-w
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .brand-intro { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal { opacity: 1; transform: none; }
