@@ -2,9 +2,14 @@ const nav = document.querySelector('.nav');
 const menu = document.querySelector('.menu-toggle');
 const languageToggle = document.querySelector('.language-toggle');
 
-languageToggle.addEventListener('click', () => {
-  window.location.assign(languageToggle.dataset.target + window.location.search + window.location.hash);
-});
+if (languageToggle) {
+  function syncLanguageLink() {
+    languageToggle.search = window.location.search;
+    languageToggle.hash = window.location.hash;
+  }
+  syncLanguageLink();
+  window.addEventListener('hashchange', syncLanguageLink);
+}
 
 function closeMenu() {
   nav.classList.remove('open');

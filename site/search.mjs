@@ -1,11 +1,18 @@
 import { fibers } from './fibers.mjs';
 
 export const origin = 'https://www.intronglobal.co.kr';
-export const languages = ['en', 'ko'];
+const international = ['en', 'de'];
+export const languages = [...international, 'ko'];
 export const corePages = ['index', 'about', 'materials', 'contact'];
 export const searchPages = [...corePages, ...Object.keys(fibers)];
 
 const titles = {
+  de: {
+    index: 'Lieferant für Glas- und Carbonfasern aus Südkorea',
+    about: 'Internationaler Handel mit Werkstoffen',
+    materials: 'Geschnittene Glas- und Carbonfasern, Kunststoffe und Additive',
+    contact: 'Angebot für Fasern und Kunststoffe anfordern'
+  },
   en: {
     index: 'Glass Fiber & Carbon Fiber Supplier in Korea',
     about: 'About Our Materials Trading Company',
@@ -21,6 +28,11 @@ const titles = {
 };
 
 const descriptions = {
+  de: {
+    index: 'INTRON GLOBAL liefert geschnittene Glasfasern und Carbonfasern, technische Kunststoffe und Additive aus Südkorea in die EU und weitere Märkte.',
+    materials: 'Unser Sortiment umfasst Glasfasern von Owens Corning Korea, Carbonfasern aus Rovings von Toray Korea, technische Kunststoffe und Additive.',
+    contact: 'Fordern Sie ein Angebot für Glasfasern, Carbonfasern, Kunststoffe oder Additive an. Nennen Sie uns Spezifikation, Menge und Lieferort.'
+  },
   en: {
     index: 'INTRON GLOBAL supplies glass and carbon fiber chopped strands, engineering resins and additives from Korea to customers in the EU, UK and other markets.',
     materials: 'Compare glass fiber chopped strands made by Owens Corning Korea and chopped carbon fiber made with Toray Korea tow. Explore resins, additives and equipment.',
@@ -36,15 +48,18 @@ const descriptions = {
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const url = (lang, page) => `${origin}/${lang}/${page === 'index' ? '' : page + '.html'}`;
 
-export function searchHead(page, lang, copy) {
+export function searchHead(page, lang, copy, locale = lang) {
   const product = fibers[page]?.[lang];
   const privacy = page === 'privacy' ? copy.inquiryPrivacy : undefined;
   const title = product?.searchTitle ?? privacy?.title ?? titles[lang][page];
   const description = product?.intro ?? privacy?.intro ?? descriptions[lang][page] ?? copy[page].intro;
-  return `<title>${escape(title)} | ${lang === 'en' ? 'INTRON GLOBAL' : '인트론글로벌'}</title>
+  // Keep the shared English text indexed once, with region-specific language links.
+  const alternates = locale === 'ko' || locale === 'en-kr'
+    ? ['ko', 'en-kr'] : [...international, 'x-default'];
+  return `<title>${escape(title)} | ${lang === 'ko' ? '인트론글로벌' : 'INTRON GLOBAL'}</title>
   <meta name="description" content="${escape(description)}">
   <link rel="canonical" href="${url(lang, page)}">
-  ${[...languages, 'x-default'].map(code =>
+  ${alternates.map(code =>
     `<link rel="alternate" hreflang="${code}" href="${url(code === 'x-default' ? 'en' : code, page)}">`).join('\n  ')}`;
 }
 

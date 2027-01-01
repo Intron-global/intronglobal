@@ -45,12 +45,14 @@ function protectHtml(html, file) {
 const homeTemplate = await readFile(path.join(root, 'site/home.html'), 'utf8');
 const content = JSON.parse(await readFile(path.join(root, 'site/content.json'), 'utf8'));
 const pages = new Map();
-for (const lang of languages) {
-  pages.set(`${lang}/privacy.html`, renderInquiryPrivacy(lang, content[lang]));
+for (const locale of [...languages, 'en-kr']) {
+  // The two English editions share all copy, but link to different translations.
+  const lang = locale === 'en-kr' ? 'en' : locale;
+  pages.set(`${locale}/privacy.html`, renderInquiryPrivacy(lang, content[lang], locale));
   for (const page of searchPages) {
-    const options = { page, lang, copy: content[lang], homeTemplate };
-    pages.set(`${lang}/${page}.html`, renderPage(options));
-    if (lang === 'en' && corePages.includes(page) && page !== 'index') {
+    const options = { page, lang, locale, copy: content[lang], homeTemplate };
+    pages.set(`${locale}/${page}.html`, renderPage(options));
+    if (locale === 'en' && corePages.includes(page) && page !== 'index') {
       pages.set(`${page}.html`, renderPage({ ...options, legacy: true }));
     }
   }

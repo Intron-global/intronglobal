@@ -1,45 +1,78 @@
-.contact-page { max-width:none; }
-.inquiry-form { max-width:980px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:22px 18px; }
-.inquiry-form .field { display:flex; flex-direction:column; gap:8px; }
-.inquiry-form .field.full { grid-column:1/-1; }
-.inquiry-form label { font:600 10px var(--mono); letter-spacing:.14em; color:#008fce; }
-.inquiry-form input,.inquiry-form textarea { width:100%; border:0; border-bottom:1px solid #b9c9d3; background:transparent; border-radius:0; padding:14px 0; color:var(--ink); font:500 15px var(--font); outline:none; transition:border-color .2s; }
-.inquiry-form input:focus,.inquiry-form textarea:focus { border-color:var(--blue); }
-.inquiry-form textarea { min-height:146px; resize:vertical; }
-.inquiry-form input::placeholder,.inquiry-form textarea::placeholder { color:#94a2b1; }
-.inquiry-form .notice { grid-column:1/-1; margin:7px 0 0; color:#65758a; font-size:12px; }
-.inquiry-form .button { justify-self:start; margin-top:3px; border:0; cursor:pointer; }
-.inquiry-form .button:disabled { opacity:.55; cursor:wait; }
-.honeypot { position:absolute!important; left:-9999px!important; width:1px!important; height:1px!important; overflow:hidden!important; }
-@media(max-width:650px) {
-  .inquiry-form { grid-template-columns:1fr; gap:20px; }
-  .inquiry-form .field.full { grid-column:auto; }
-  .inquiry-form .notice { grid-column:auto; }
-  .inquiry-form .button { width:100%; justify-content:center; }
+.inquiry-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 24px;
+  max-width: 980px;
+  margin: 0 auto;
 }
-
-/* Type sizes for the language-specific pages. */
-:where(html.localized) .inquiry-form label { font-size:11px; }
-:where(html.localized) .inquiry-form input, :where(html.localized) .inquiry-form textarea { font-size:16px; }
-:where(html.localized) .inquiry-form .notice { font-size:13px; }
-
-.consent-field { grid-column:1/-1; display:flex; align-items:flex-start; gap:10px; color:#65758a!important; font:500 12px/1.6 var(--font)!important; letter-spacing:0!important; cursor:pointer; }
-.consent-field input { width:auto!important; flex:0 0 auto; margin:3px 0 0; accent-color:var(--blue); }
-.turnstile-field,.form-status { grid-column:1/-1; }
-.turnstile-field { min-height:65px; }
-.form-status { min-height:20px; margin:0; color:#65758a; font-size:12px; }
-.form-status.error { color:#b42318; }
-.form-status.success { color:#067647; }
-.inquiry-form .notice { margin-bottom:-10px; }
-@media(max-width:650px) {
-  .consent-field,.turnstile-field,.form-status { grid-column:auto; }
+.inquiry-form > :not(.field), .inquiry-form .full { grid-column: 1 / -1; }
+.inquiry-form .field { display: flex; flex-direction: column; gap: 9px; }
+.field label, .message-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 9px;
 }
-.challenge-status { grid-column:1/-1; margin:0; color:#65758a; font-size:13px; line-height:1.7; }
-.challenge-status:empty { display:none; }
-.challenge-status.error { color:#b42318; }
-.challenge-retry { grid-column:1/-1; justify-self:start; padding:10px 16px; border:1px solid #287a86; border-radius:6px; background:#fff; color:#246f79; font:inherit; font-size:13px; cursor:pointer; }
-.challenge-retry[hidden] { display:none; }
-.inquiry-form button:disabled { opacity:.55; cursor:wait; }
-@media(max-width:650px) {
-  .challenge-status,.challenge-retry { grid-column:auto; }
+.field label { color: var(--ink); font-size: clamp(16px, 1vw, 19px); font-weight: 600; }
+.required-label {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: #235e62;
+  background: #e3f1ee;
+  font-size: clamp(13px, .75vw, 15px);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.message-heading { justify-content: space-between; color: var(--muted); font-size: 14px; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #abbfbd;
+  border-radius: 4px;
+  background: #fcfdfc;
+  color: var(--ink);
+  font: 400 max(16px, var(--body-size))/1.55 var(--font);
+}
+.field textarea { min-height: 156px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: #5e7074; }
+.field textarea::placeholder { text-wrap: balance; }
+.field input:focus, .field textarea:focus, .consent-field input:focus-visible {
+  border-color: var(--blue);
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.consent-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding-block: 16px;
+  border-block: 1px solid var(--line);
+  font-size: clamp(16px, .95vw, 18px);
+  line-height: 1.65;
+}
+.consent-field { display: flex; align-items: flex-start; gap: 10px; padding-block: 9px; cursor: pointer; }
+.consent-field > span { text-wrap: balance; }
+.consent-field input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--blue); cursor: pointer; }
+.consent-field .required-label { margin-right: 4px; vertical-align: 1px; }
+.consent-group a { color: var(--blue); font-weight: 600; padding-block: 9px; text-underline-offset: 4px; }
+.turnstile-field { min-height: 65px; }
+.challenge-status, .form-status { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.challenge-status:empty, .form-status:empty { display: none; }
+.challenge-status.error, .form-status.error { color: #b42318; }
+.form-status.success { color: #067647; }
+.challenge-retry { justify-self: start; padding: 10px 16px; border: 1px solid var(--blue); border-radius: 6px; background: #fff; color: var(--blue); font: inherit; font-size: 15px; cursor: pointer; }
+.inquiry-form .button { justify-self: start; border: 0; cursor: pointer; }
+.inquiry-form button:disabled { opacity: .55; cursor: wait; }
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 650px) {
+  .inquiry-form { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .consent-group { display: block; padding-block: 10px; }
+  .consent-group a { display: inline-block; margin-left: 30px; }
+  .inquiry-form .button { width: 100%; justify-content: center; }
+}
+@media (max-width: 340px) {
+  .turnstile-field { justify-self: center; width: 300px; }
 }

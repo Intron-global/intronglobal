@@ -1,4 +1,231 @@
 {
+  "de": {
+    "inquiryPrivacy": {
+      "title": "Datenschutzhinweise zum Anfrageformular",
+      "intro": "Hier erfahren Sie, welche Daten wir verarbeiten, wenn Sie unser Kontaktformular öffnen, eine Anfrage absenden und wir Ihnen antworten.",
+      "contents": "Inhalt",
+      "contactLabel": "Kontakt für Fragen und Anliegen zum Datenschutz",
+      "sections": [
+        {
+          "id": "collection",
+          "title": "Welche Angaben wir benötigen und wofür",
+          "paragraphs": [
+            "Bitte füllen Sie alle vier Felder aus. Wir erhalten Ihre Angaben gebündelt per E-Mail."
+          ],
+          "items": [
+            ["Unternehmen", "Anhand des Firmennamens können wir Ihre Anfrage dem richtigen Unternehmen zuordnen. Der Name erscheint im Betreff und im Text der E-Mail."],
+            ["Ansprechperson", "Bitte nennen Sie uns die Person, an die wir unsere Antwort richten sollen. Wir verwenden den Namen für die Zuordnung und die persönliche Anrede."],
+            ["E-Mail-Adresse", "Wir nutzen diese Adresse für Rückfragen zu Spezifikationen oder Mengen und für unsere Antwort. Bitte prüfen Sie vor dem Absenden die Schreibweise und die Domain."],
+            ["Nachricht", "Beschreiben Sie zum Beispiel das Produkt, die Anwendung, die benötigte Menge oder die gewünschten Lieferbedingungen. Verzichten Sie auf Angaben, die wir dafür nicht brauchen, etwa Ausweisnummern, Passwörter für das Onlinebanking oder Kontaktdaten Dritter."]
+          ]
+        },
+        {
+          "id": "verification",
+          "title": "Daten für den Spamschutz",
+          "paragraphs": [
+            "Beim Öffnen der Kontaktseite prüft Cloudflare Turnstile, ob der Zugriff automatisiert erfolgt. Cloudflare verarbeitet dazu unter anderem Ihre IP-Adresse, technische Angaben zu Browser und Verbindung sowie Angaben zur anfragenden Website. Die Prüfung beginnt vor dem Absenden des Formulars.",
+            "Beim Absenden begrenzt unser Server anhand Ihrer IP-Adresse wiederholte Anfragen und kontrolliert das Prüfergebnis, Ihre Einwilligung und eine Anfragekennung. Die E-Mail an unser Team enthält weder Ihre IP-Adresse noch das Prüftoken im Nachrichtentext."
+          ]
+        },
+        {
+          "id": "delivery",
+          "title": "Wie uns Ihre Anfrage erreicht",
+          "paragraphs": [
+            "Mit einem Klick auf „Anfrage senden“ übermitteln Sie uns den Firmennamen, Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht. Unser System prüft die Pflichtfelder, Ihre Einwilligung und das Ergebnis der Spamprüfung. Anschließend leitet es Ihre Anfrage an unser Geschäftspostfach weiter.",
+            "Unser Team liest die Nachricht und antwortet an die angegebene E-Mail-Adresse. Wenn die Prüfung abläuft oder fehlschlägt, können Sie sie im Formular wiederholen. Falls das Absenden weiterhin scheitert, schreiben Sie uns direkt an die unten genannte Adresse."
+          ]
+        },
+        {
+          "id": "providers",
+          "title": "Beteiligte Dienste und ihre Aufgaben",
+          "paragraphs": ["Diese Dienste ermöglichen die Anzeige der Website, die Verarbeitung des Formulars und den Empfang Ihrer Nachricht."],
+          "items": [
+            ["GitHub Pages · Webhosting", "GitHub Pages stellt Seiten, Bilder und andere statische Dateien unserer Hauptwebsite bereit. Beim Absenden überträgt das Formular Ihre Angaben an den Anfragedienst bei Cloudflare."],
+            ["Cloudflare · Sprachauswahl, Formular und Spamschutz", "Beim Aufruf unserer Hauptadresse ermittelt Cloudflare anhand Ihrer IP-Adresse das Land, aus dem Sie zugreifen. Die Website erhält zur Sprachauswahl nur ein Sprachkürzel. Cloudflare Workers prüft eingehende Anfragen und veranlasst den E-Mail-Versand. Turnstile prüft im Browser, ob der Zugriff automatisiert erfolgt."],
+            ["Google Gmail · E-Mail-Zustellung und Speicherung", "Gmail übermittelt die vier Angaben an das Geschäftskonto von INTRON GLOBAL und speichert die E-Mail. Sie müssen sich weder bei Google anmelden noch Zugriff auf Ihr eigenes Postfach gewähren."]
+          ],
+          "linkLabel": "Datenschutzhinweise der Anbieter"
+        },
+        {
+          "id": "storage",
+          "title": "Wo Ihre Anfrage gespeichert wird",
+          "paragraphs": [
+            "Die E-Mail mit Ihren vier Angaben bleibt in zwei Gmail-Konten von INTRON GLOBAL gespeichert. Sie liegt im Ordner „Gesendet“ des Absenderkontos und im Posteingang des Empfängerkontos. Auf der Website gibt es weder eine separate Datenbank für Anfragen noch ein öffentliches Forum dafür.",
+            "Zur Fehlerbehebung erfasst unsere Anwendung den Status und die Art von Zustellfehlern. Diese Protokolle enthalten keinen Nachrichtentext. Die Anbieter von Hosting, Verifizierung und E-Mail beschreiben ihre eigenen Protokolle in ihren jeweiligen Datenschutzhinweisen."
+          ]
+        },
+        {
+          "id": "consent",
+          "title": "Freiwillige Einwilligung und Kontakt per E-Mail",
+          "paragraphs": [
+            "Sie können die Einwilligung verweigern. Ohne Einwilligung oder bei leeren Pflichtfeldern können Sie das Formular nicht absenden. Die Unternehmens- und Produktinformationen bleiben zugänglich.",
+            "Sie können uns auch direkt per E-Mail schreiben. Ihre Absenderadresse und die in der E-Mail enthaltenen Angaben erreichen dann unser Geschäftspostfach."
+          ]
+        },
+        {
+          "id": "requests",
+          "title": "Auskunft, Berichtigung und Löschung",
+          "paragraphs": [
+            "Sie möchten wissen, welche Daten wir zu Ihrer Anfrage gespeichert haben, oder Sie möchten diese berichtigen oder löschen lassen? Schreiben Sie uns an die unten angegebene Adresse. Dort können Sie auch Ihre Einwilligung widerrufen oder uns auffordern, die Verarbeitung Ihrer Daten einzustellen.",
+            "Wir finden Ihre Nachricht leichter, wenn Sie von der ursprünglich verwendeten Adresse schreiben und Firma, ungefähres Datum und Anliegen angeben. Bei einer falschen Antwortadresse nennen Sie bitte die eingegebene und die richtige Adresse. Für die erste Kontaktaufnahme benötigen wir weder eine Ausweiskopie noch den vollständigen Text Ihrer Anfrage."
+          ]
+        }
+      ]
+    },
+    "navAbout": "Über uns",
+    "navSolutions": "Produkte",
+    "navNetwork": "Netzwerk",
+    "navContact": "Kontakt",
+    "heroEyebrow": "GLASFASERN · CARBONFASERN · KUNSTSTOFFE",
+    "heroTitle": "Werkstoffe für die Industrie<br><em>INTRON GLOBAL</em>",
+    "heroCopy": "Wir beliefern die Kunststoffindustrie weltweit mit geschnittenen Glas- und Carbonfasern, technischen Kunststoffen und Additiven.",
+    "heroButton": "Unsere Produkte <span>↘</span>",
+    "heroLink": "Über INTRON <span>↓</span>",
+    "heroCarbon": "Aus Rovings von Toray Korea",
+    "heroGlass": "Geschnittene Glasfasern",
+    "fiberLang": "de",
+    "carbonLabel": "CARBONFASERN",
+    "glassLabel": "GLASFASERN",
+    "turkeyLabel": "TÜRKEI",
+    "middleEastLabel": "NAHER OSTEN",
+    "koreaLabel": "SÜDKOREA",
+    "fiberControls": "Fasern im Überblick",
+    "fiberPause": "Faseranimation anhalten",
+    "fiberPlay": "Faseranimation starten",
+    "scroll": "WEITERSCROLLEN",
+    "statOne": "Weltweite<br>Beschaffung",
+    "statTwo": "Qualitätsprüfung<br>und Lieferplanung",
+    "statThree": "Import, Export<br>und Vertrieb",
+    "aboutEyebrow": "ÜBER UNS",
+    "aboutTitle": "Vom Hersteller<br>in Ihre Produktion",
+    "aboutLead": "Wir bringen Hersteller von Fasern, Kunststoffen und Additiven mit Unternehmen zusammen, die diese Werkstoffe verarbeiten.",
+    "aboutCopy": "Welche Eigenschaften muss das Material haben? Welche Menge benötigen Sie und wann? Wir wählen passende Produkte aus, prüfen die Qualität und stimmen die Lieferbedingungen mit den Herstellern ab.",
+    "aboutLink": "Unser Netzwerk <span>→</span>",
+    "principle1Title": "Qualitätsprüfung",
+    "principle1Copy": "Bei der Auswahl orientieren wir uns an internationalen Qualitätsstandards.",
+    "principle2Title": "Unsere Lieferanten",
+    "principle2Copy": "Lotte Chem, Samyang EP, Formosa, Nan Ya und weitere Hersteller",
+    "principle3Title": "Materialalternativen",
+    "principle3Copy": "Rezyklate und PFAS-freie Produkte",
+    "solutionsEyebrow": "UNSER SORTIMENT",
+    "solutionsTitle": "Werkstoffe und<br>Anlagentechnik",
+    "solutionsIntro": "Neben Rohstoffen für die Kunststoffverarbeitung liefern wir Komponenten für die industrielle Wasseraufbereitung.",
+    "solution1Tag": "WERKSTOFFE",
+    "solution1Title": "Fasern und<br>Kunststoffe",
+    "solution1Summary": "Unser Sortiment umfasst Verstärkungsfasern, technische Kunststoffe und Rezyklate.",
+    "solution1Item1": "Geschnittene Glasfasern <span class=\"fiber-source\">Hergestellt von Owens Corning Korea</span>",
+    "solution1Item2": "Geschnittene Carbonfasern <span class=\"fiber-source\">Aus Rovings von Toray Korea</span>",
+    "solution1Item3": "PA, PP, PC, POM, EVA und Rezyklate",
+    "solution2Tag": "KUNSTSTOFFVERARBEITUNG",
+    "solution2Title": "Additive und<br>Modifikatoren",
+    "solution2Summary": "Je nach Anwendung helfen unsere Additive, die Schlagzähigkeit oder die Beständigkeit gegen Wärme und UV-Strahlung zu erhöhen.",
+    "solution2Item1": "Kundenspezifische Masterbatches koreanischer Hersteller",
+    "solution2Item2": "Schlagzähmodifikatoren, Antioxidantien und UV-Stabilisatoren",
+    "solution2Item3": "PFAS-freie Wärmestabilisatoren und Antitropfmittel",
+    "solution3Tag": "ANLAGENTECHNIK",
+    "solution3Title": "Wasseraufbereitung",
+    "solution3Summary": "Für den dauerhaften Einsatz unter Wasser liefern wir korrosionsbeständige Rahmenkassetten und passende Bauteile.",
+    "solution3Item1": "Robuste Rahmenkassetten",
+    "solution3Item2": "Bauteile für spezifische Betriebsbedingungen",
+    "solution3Item3": "Korrosionsbeständigkeit und Formstabilität",
+    "productLink": "Alle Produkte",
+    "networkEyebrow": "INTERNATIONALES NETZWERK",
+    "networkTitle": "Wo wir tätig sind",
+    "networkIntro": "Wir arbeiten mit Lieferanten und Kunden in Südkorea, der EU, dem Vereinigten Königreich, der Türkei und dem Nahen Osten zusammen.",
+    "footerEyebrow": "KONTAKT",
+    "footerTitle": "Welchen Werkstoff<br>suchen Sie?",
+    "footerButton": "Kontakt aufnehmen <span>↗</span>",
+    "footerBusiness": "Import · Export · Großhandel · Vertrieb",
+    "footerAddress": "1, DONGBAEK 1-RO 37BEON-GIL, GIHEUNG-GU, 17012 YONGIN-SI, KOREA",
+    "toTop": "NACH OBEN ↑",
+    "homeLabel": "Startseite von INTRON GLOBAL",
+    "logoAlt": "Logo von INTRON",
+    "navLabel": "Hauptnavigation",
+    "languageLabel": "Sprache wechseln",
+    "menuLabel": "Menü",
+    "photoAlt": {
+      "fibers": "Bündel aus durchscheinenden Glasfasern und schwarzen Carbonfasern neben transparentem Kunststoffgranulat",
+      "resins": "Durchscheinendes Granulat aus technischem Kunststoff",
+      "additives": "Weißes Additivpulver und türkisfarbenes und schwarzes Masterbatch-Granulat in Glasschalen",
+      "equipment": "Membranrahmenkassette für die industrielle Wasseraufbereitung"
+    },
+    "networkLabel": "Vertriebsgebiete von INTRON GLOBAL",
+    "mapAlt": "Handelswege von Südkorea ins Vereinigte Königreich, in die EU an der deutsch-polnischen Grenze, in die Türkei und in den Nahen Osten (VAE)",
+    "homeTitle": "INTRON GLOBAL | Internationaler Handel und Vertrieb",
+    "about": {
+      "label": "ÜBER INTRON",
+      "title": "Werkstoffhandel<br>mit Sitz in Südkorea",
+      "intro": "INTRON GLOBAL ist auf den Import, Export und Vertrieb von Verstärkungsfasern, technischen Kunststoffen und Additiven spezialisiert.",
+      "lead": "Wir beziehen Werkstoffe von Herstellern in Südkorea und anderen Ländern. Zu unseren Kunden zählen Unternehmen, die Kunststoffe und Verbundwerkstoffe verarbeiten.",
+      "facts": [
+        ["QUALITÄT", "Produktauswahl nach internationalen Qualitätsstandards"],
+        ["HERSTELLER", "Lotte Chem, Samyang EP, Formosa, Nan Ya und weitere Hersteller"],
+        ["HANDELSREGIONEN", "EU, Vereinigtes Königreich, Türkei, Naher Osten und Südkorea"]
+      ],
+      "sectionTitle": "Von der Auswahl<br>bis zur Lieferung",
+      "copy": "Anhand Ihrer Spezifikation prüfen wir, welche Produkte infrage kommen. Anschließend klären wir mit dem Hersteller die Qualität und die Lieferbedingungen und organisieren den Import oder Export."
+    },
+    "materials": {
+      "label": "UNSER SORTIMENT",
+      "title": "Werkstoffe und<br>Anlagentechnik",
+      "intro": "Hier finden Sie unser Sortiment für die Kunststoffverarbeitung, die Herstellung von Verbundwerkstoffen und die industrielle Wasseraufbereitung.",
+      "groups": [
+        [
+          "fibers", "GLAS- UND CARBONFASERN",
+          "Unsere geschnittenen Glas- und Carbonfasern dienen zur Verstärkung von technischen Kunststoffen und Verbundwerkstoffen.",
+          [
+            "Geschnittene Glasfasern <span class=\"fiber-source\">Hergestellt von Owens Corning Korea</span>",
+            "Geschnittene Carbonfasern für Thermoplaste <span class=\"fiber-source\">Aus Rovings von Toray Advanced Materials Korea</span>"
+          ]
+        ],
+        [
+          "resins", "TECHNISCHE KUNSTSTOFFE",
+          "Wir liefern Standard- und Spezialkunststoffe sowie Rezyklate für Ihre Anwendung.",
+          [
+            "PA, PP, PC, POM und EVA",
+            "Flüssige und feste Epoxidharze sowie HHPA-Härter",
+            "Polycarbonat für die Medizintechnik und für den Kontakt mit Lebensmitteln sowie PC/ABS-Blends",
+            "rPC, rPA6/66, rPBT, rABS, rASA, PCR und PIR"
+          ]
+        ],
+        [
+          "additives", "FUNKTIONELLE ADDITIVE",
+          "Wir beziehen Additive und maßgeschneiderte Masterbatches von koreanischen und internationalen Herstellern.",
+          [
+            "Kundenspezifische Masterbatches von Woosung Chemical",
+            "Schlagzähmodifikatoren von Formosa und LG Chem",
+            "Antioxidantien und UV-Stabilisatoren von Songwon",
+            "PFAS-freie Wärmestabilisatoren und Antitropfmittel"
+          ]
+        ],
+        [
+          "equipment", "WASSERAUFBEREITUNG",
+          "Für die industrielle Wasseraufbereitung liefern wir Rahmenkassetten und weitere Bauteile, die unter Wasser zum Einsatz kommen.",
+          [
+            "Robuste Rahmenkassetten zur Wasseraufbereitung",
+            "Anwendungsspezifische Komponenten für Industrieanlagen",
+            "Korrosionsbeständigkeit, Formstabilität und lange Lebensdauer"
+          ]
+        ]
+      ],
+      "afterTitle": "Sie suchen einen<br>bestimmten Werkstoff?",
+      "after": "Schicken Sie uns Ihre Spezifikation oder beschreiben Sie kurz, wofür Sie das Material einsetzen möchten. Wir prüfen, welche Produkte und Lieferanten dafür infrage kommen.",
+      "description": "INTRON GLOBAL liefert Glasfasern, Carbonfasern, technische Kunststoffe, Additive und Ausrüstung für die Wasseraufbereitung."
+    },
+    "contact": {
+      "label": "KONTAKT",
+      "title": "Angebot anfordern",
+      "intro": "Sie möchten ein Angebot einholen oder haben Fragen zu Import, Export oder Vertrieb? Schreiben Sie uns.",
+      "cards": [
+        ["E-MAIL", "intronglobal.info@gmail.com"],
+        ["FAX", "0504-423-5748"],
+        ["ANSCHRIFT", "1, DONGBAEK 1-RO 37BEON-GIL, GIHEUNG-GU,<br>17012 YONGIN-SI, KOREA"]
+      ],
+      "helper": "Für ein Angebot benötigen wir die Produktbezeichnung, die gewünschte Menge und den Lieferort. Angaben zur Anwendung helfen uns bei der Auswahl des passenden Materials.",
+      "button": "E-Mail schreiben <span>↗</span>",
+      "description": "Kontaktieren Sie INTRON GLOBAL zu Beschaffung, Import, Export und Vertrieb."
+    }
+  },
   "en": {
     "inquiryPrivacy": {
       "title": "Privacy notice for the inquiry form",
@@ -59,8 +286,8 @@
               "GitHub Pages serves pages, images and other static files on our main website. When you submit the form, the form sends its contents to the inquiry service on Cloudflare."
             ],
             [
-              "Cloudflare · Form processing and spam prevention",
-              "Cloudflare Workers receives and validates your submission and requests email delivery. Turnstile handles the automated verification that starts in your browser."
+              "Cloudflare · Language selection, form processing and spam prevention",
+              "When you visit our main address, Cloudflare uses your IP address to determine the country of the connection. The website receives only a language code for this selection. Cloudflare Workers receives and validates your submission and requests email delivery. Turnstile handles the automated verification that starts in your browser."
             ],
             [
               "Google Gmail · Email delivery and storage",
@@ -106,6 +333,12 @@
     "heroLink": "Meet INTRON <span>↓</span>",
     "heroCarbon": "Made with tow from Toray Korea",
     "heroGlass": "Glass fiber chopped strands",
+    "fiberLang": "en",
+    "carbonLabel": "CARBON FIBER",
+    "glassLabel": "GLASS FIBER",
+    "turkeyLabel": "TURKEY",
+    "middleEastLabel": "MIDDLE EAST",
+    "koreaLabel": "KOREA",
     "fiberControls": "Fiber highlights",
     "fiberPause": "Pause fiber animation",
     "fiberPlay": "Play fiber animation",
@@ -325,8 +558,8 @@
               "정식 홈페이지의 페이지와 이미지 등 정적 파일을 제공합니다. 보내기 버튼을 누르면 양식 내용은 Cloudflare의 문의 처리 서버로 전송됩니다."
             ],
             [
-              "Cloudflare · 양식 접수와 스팸 방지",
-              "Workers는 제출한 문의를 받아 검증하고 메일 발송을 요청합니다. Turnstile은 브라우저에서 시작한 자동입력 방지 확인을 처리합니다."
+              "Cloudflare · 언어 선택, 양식 접수와 스팸 방지",
+              "대표 주소에 접속하면 Cloudflare가 IP 주소로 접속 국가를 판단합니다. 홈페이지는 첫 화면을 선택할 때 언어 코드만 전달받습니다. Workers는 제출한 문의를 받아 검증하고 메일 발송을 요청합니다. Turnstile은 브라우저에서 시작한 자동입력 방지 확인을 처리합니다."
             ],
             [
               "Google Gmail · 문의 메일 발송 및 보관",
@@ -372,6 +605,12 @@
     "heroLink": "인트론글로벌 소개 <span>↓</span>",
     "heroCarbon": "Toray Korea 원사 사용",
     "heroGlass": "유리섬유 촙드 스트랜드",
+    "fiberLang": "en",
+    "carbonLabel": "CARBON FIBER",
+    "glassLabel": "GLASS FIBER",
+    "turkeyLabel": "TURKEY",
+    "middleEastLabel": "MIDDLE EAST",
+    "koreaLabel": "KOREA",
     "fiberControls": "소재별 보기",
     "fiberPause": "소재 애니메이션 일시 정지",
     "fiberPlay": "소재 애니메이션 재생",

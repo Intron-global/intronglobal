@@ -6,7 +6,7 @@ import vm from 'node:vm';
 const source = readFileSync(new URL('../public/contact-api.js', import.meta.url), 'utf8');
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
-async function formFixture() {
+async function formFixture(locale = 'ko') {
   const element = () => ({
     hidden: false, disabled: false, textContent: '', innerHTML: '문의 보내기',
     handlers: {}, setAttribute() {}, after() {},
@@ -18,7 +18,7 @@ async function formFixture() {
   form.elements.privacyConsent = { checked: true };
   form.querySelector = selector => ({ 'button[type="submit"]': button, '.form-status': status, '.turnstile-field': widget })[selector];
   form.reset = () => { form.resetCount = (form.resetCount || 0) + 1; };
-  const target = { dataset: { privacyHref: '../ko/privacy.html' }, querySelector: () => form };
+  const target = { dataset: { privacyHref: '../' + locale + '/privacy.html' }, querySelector: () => form };
   const state = { token: '', calls: 0, resets: 0, response: { ok: true, json: async () => ({ ok: true }) } };
   const turnstile = {
     render(_element, options) { state.options = options; return 1; },
@@ -34,10 +34,38 @@ async function formFixture() {
     },
     fetch: async (url, options) => { state.calls++; state.url=url; state.credentials=options.credentials; return state.response; }
   });
-  window.IntronContactForm.render('ko');
+  window.IntronContactForm.render(locale);
   await settle();
-  return { state, button, status, form, challengeStatus: created[0], retry: created[1], submit: () => form.handlers.submit({ preventDefault() {} }) };
+  return { html: target.innerHTML, state, button, status, form, challengeStatus: created[0], retry: created[1], submit: () => form.handlers.submit({ preventDefault() {} }) };
 }
+
+test('세 언어의 문의 항목과 동의란에 필수 표시와 연결된 레이블이 있다', async () => {
+  for (const [locale, required] of [['ko', '필수'], ['en', 'Required'], ['de', 'Pflichtfeld']]) {
+    const { html } = await formFixture(locale);
+    for (const name of ['company', 'name', 'email', 'message', 'privacyConsent']) {
+      const control = html.match(new RegExp(`<(?:input|textarea) [^>]*name="${name}"[^>]*>`))?.[0];
+      assert.match(control, /\brequired\b/);
+      const id = control.match(/\bid="([^"]+)"/)?.[1];
+      assert.ok(id, name);
+      const label = html.match(new RegExp(`<label [^>]*for="${id}"[^>]*>(.*?)</label>`, 's'))?.[1];
+      assert.ok(label?.includes(required), name);
+    }
+    assert.ok(html.includes({ko: '20자 이상', en: 'At least 20 characters', de: 'Mindestens 20 Zeichen'}[locale]));
+    assert.ok(html.includes('../' + locale + '/privacy.html'));
+  }
+});
+
+test('독일어 문의 화면에 인증 오류와 전송 실패를 독일어로 안내한다', async () => {
+  const f = await formFixture('de');
+  assert.equal(f.state.options.language, 'de');
+  f.state.options['error-callback']();
+  assert.match(f.challengeStatus.textContent, /fehlgeschlagen/);
+  f.state.token = 'test-token';
+  f.state.options.callback();
+  f.state.response = {ok:false, json: async () => ({code:'RATE_LIMITED'})};
+  await f.submit();
+  assert.match(f.status.textContent, /einer Minute/);
+});
 
 test('인증 실패·만료 시 전송을 막고 입력을 보존한 채 다시 인증할 수 있다', async () => {
   const f = await formFixture();

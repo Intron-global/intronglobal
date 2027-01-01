@@ -2,6 +2,8 @@ import { glass, carbon, fibers, fiberDetails } from './fibers.mjs';
 import { origin, searchHead } from './search.mjs';
 
 const pageNames = { about: 'navAbout', materials: 'navSolutions', contact: 'navContact' };
+const alternateLanguage = { en: 'de', de: 'en', 'en-kr': 'ko', ko: 'en-kr' };
+const languageNames = { en: 'English', 'en-kr': 'English', ko: '한국어', de: 'Deutsch' };
 
 function brand(copy, home, base, footer = false) {
   const logo = footer ? 'intron-logo-white.png' : 'intron-logo-vertical-black.jpeg';
@@ -11,9 +13,13 @@ function brand(copy, home, base, footer = false) {
   </a>`;
 }
 
-function header(copy, page, lang, base) {
+function header(copy, page, locale, base) {
   const home = page === 'index';
-  const other = lang === 'en' ? 'ko' : 'en';
+  const other = alternateLanguage[locale];
+  const labels = locale === 'ko' || locale === 'en-kr' ? ['ko', 'en-kr'] : ['en', 'de'];
+  const toggle = labels.map(code =>
+    `<span${locale === code ? ' class="active"' : ''}>${code === 'ko' ? 'KR' : code.slice(0, 2).toUpperCase()}</span>`
+  ).join('<span>/</span>');
   const homeUrl = base === './' ? 'en/index.html' : 'index.html';
   const navLink = name => `<a href="${name}.html"${page === name ? ' aria-current="page"' : ''}>${copy[pageNames[name]]}</a>`;
   return `<header class="header${home ? '' : ' sub-header'}"${home ? ' id="top"' : ''}>
@@ -23,7 +29,7 @@ function header(copy, page, lang, base) {
       <a href="${home ? '' : homeUrl}#network">${copy.navNetwork}</a> ${navLink('contact')}
     </nav>
     <div class="header-actions">
-      <button class="language-toggle" type="button" data-target="${base}${other}/${home ? '' : page + '.html'}" aria-label="${copy.languageLabel}"><span${lang === 'en' ? ' class="active"' : ''}>EN</span><span>/</span><span${lang === 'ko' ? ' class="active"' : ''}>KR</span></button>
+      <a class="language-toggle" href="${base}${other}/${home ? '' : page + '.html'}" hreflang="${other}" aria-label="${copy.languageLabel} (${languageNames[other]})">${toggle}</a>
       <button class="menu-toggle" type="button" aria-label="${copy.menuLabel}" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>`;
@@ -93,20 +99,20 @@ function materials(copy, base) {
     <a class="button button-primary" href="contact.html">${copy.footerButton}</a></section>`;
 }
 
-function contact(copy, base, lang) {
+function contact(copy, base, locale) {
   const d = copy.contact;
   const cards = d.cards.map(([label, value], i) => `<article><span>${label}</span>
     ${i === 0 ? `<a href="mailto:${value}">${value}</a>` : `<p>${value}</p>`}</article>`).join('\n');
-  return `<section class="sub-content contact-page" data-privacy-href="${base}${lang}/privacy.html"><p class="contact-helper">${d.helper}</p>
+  return `<section class="sub-content contact-page" data-privacy-href="${base}${locale}/privacy.html"><p class="contact-helper">${d.helper}</p>
     <div class="contact-page-cards">${cards}</div><a class="button button-primary" href="mailto:${d.cards[0][1]}">${d.button}</a></section>`;
 }
 
 const subpages = { about, materials, contact };
 
-export function renderInquiryPrivacy(lang, copy) {
+export function renderInquiryPrivacy(lang, copy, locale = lang) {
   const notice = copy.inquiryPrivacy;
   const email = copy.contact.cards[0][1];
-  const otherLang = lang === 'ko' ? 'en' : 'ko';
+  const otherLang = alternateLanguage[locale];
   const sections = notice.sections.map(section => {
     const items = section.items?.map(([term, detail]) => `<dt>${term}</dt><dd>${detail}</dd>`).join('\n');
     const providers = section.id === 'providers' ? `<p>${section.linkLabel}</p>
@@ -129,13 +135,13 @@ export function renderInquiryPrivacy(lang, copy) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  ${searchHead('privacy', lang, copy)}
+  ${searchHead('privacy', lang, copy, locale)}
   <link rel="icon" href="../assets/favicon.png">
   <link rel="stylesheet" href="../mail-service.css">
 </head>
 <body><script defer src="../intro.js"></script><main class="inquiry-privacy">
   <nav><a href="contact.html">← ${copy.navContact}</a>
-    <a href="../${otherLang}/privacy.html" hreflang="${otherLang}" lang="${otherLang}">${otherLang === 'en' ? 'English' : '한국어'}</a></nav>
+    <a href="../${otherLang}/privacy.html" hreflang="${otherLang}" lang="${otherLang}">${languageNames[otherLang]}</a></nav>
   <h1>${notice.title}</h1>
   <p>${notice.intro}</p>
   <nav class="notice-contents" aria-label="${notice.contents}">
@@ -147,7 +153,7 @@ export function renderInquiryPrivacy(lang, copy) {
 </html>\n`;
 }
 
-export function renderPage({ page, lang, copy, homeTemplate, legacy = false }) {
+export function renderPage({ page, lang, locale = lang, copy, homeTemplate, legacy = false }) {
   const home = page === 'index';
   const base = legacy ? './' : '../';
   const styles = ['style', ...(!home ? ['subpage'] : []), ...(page === 'contact' ? ['contact-form'] : []), 'design', ...(home ? ['fiber-hero'] : [])];
@@ -164,13 +170,13 @@ export function renderPage({ page, lang, copy, homeTemplate, legacy = false }) {
   }) : `<section class="sub-hero"><div><p class="eyebrow light">${detail.label ?? copy.materials.label}</p>
     <h1${product ? ' itemprop="name"' : ''}>${detail.title}</h1><p${product ? ' itemprop="description"' : ''}>${detail.intro}</p></div>
     ${legacy ? `<span class="sub-page-index">0${number}</span>` : ''}</section>
-    ${product ? fiberDetails(page, lang, copy) : subpages[page](copy, base, lang)}`;
+    ${product ? fiberDetails(page, lang, copy) : subpages[page](copy, base, locale)}`;
   return `<!doctype html>
 <html lang="${lang}"${legacy ? '' : ' class="localized"'}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  ${searchHead(page, lang, copy)}
+  ${searchHead(page, lang, copy, locale)}
   ${page === 'contact' ? '<meta name="contact-api-endpoint" content="https://intronglobal.dlwnsdn0825.workers.dev/api/contact">\n  <meta name="turnstile-site-key" content="0x4AAAAAAFjywf3QmdMdLC9p">' : ''}
   <link rel="icon" type="image/png" href="${base}assets/favicon.png">
   ${styles.map(name => `<link rel="stylesheet" href="${base}${name}.css">`).join('\n  ')}
@@ -178,7 +184,7 @@ export function renderPage({ page, lang, copy, homeTemplate, legacy = false }) {
 <body data-page="${page}">
 <script${home ? ` data-scene-src="${base}intro-scene.js"` : ' defer'} src="${base}intro.js"></script>
 <div class="site-shell${home ? '' : ' sub-shell'}"${home ? '' : ' id="top"'}>
-  ${header(copy, page, lang, base)}
+  ${header(copy, page, locale, base)}
   <main${product ? ' itemscope itemtype="https://schema.org/Product"' : ''}>${content}</main>
   ${footer(copy, page, base, legacy)}
 </div>

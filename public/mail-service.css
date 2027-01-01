@@ -34,7 +34,7 @@ footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid #d4ddda; fon
 .inquiry-privacy dt { font-weight: 700; padding-top: 12px; border-top: 1px solid #d4ddda; }
 .inquiry-privacy dd { margin: 4px 0 14px; }
 .inquiry-privacy .provider-links { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; list-style: none; }
-.inquiry-privacy:lang(en) { word-break: normal; }
+.inquiry-privacy:is(:lang(en), :lang(de)) { word-break: normal; }
 @media (max-width: 600px) {
   main { width: calc(100% - 24px); margin: 18px auto; padding: 22px 20px; }
   nav { gap: 2px 14px; margin-bottom: 26px; }

@@ -57,7 +57,7 @@ test('실제 Workers 실행 환경에서 Google 인증 요청을 구성하며 �
   }
 });
 
-test('실제 Workers 실행 환경에서 길이 헤더 없는 과대 문의 본문을 거절한다', async () => {
+function siteRuntime(name) {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const entry = `
     import worker from './src/index.js';
@@ -68,11 +68,11 @@ test('실제 Workers 실행 환경에서 길이 헤더 없는 과대 문의 본�
       });
     }};
   `;
-  const runtime = new Miniflare({
+  return new Miniflare({
     telemetry: { enabled:false },
     workers: [{
       config: {
-        name:'contact-body-runtime-check',
+        name,
         compatibilityDate:'2026-09-10',
         manifest: {
           mainModule:'runtime-entry.js',
@@ -86,6 +86,27 @@ test('실제 Workers 실행 환경에서 길이 헤더 없는 과대 문의 본�
       dev: {rootPath:root}
     }]
   });
+}
+
+test('Workers 런타임에서 한국·독일 접속에 대한 첫 화면과 GitHub Pages 언어 응답이 일치한다', async () => {
+  const runtime = siteRuntime('language-runtime-check');
+  try {
+    for (const [country, locale] of [['KR', 'en-kr'], ['DE', 'en']]) {
+      const options = {cf:{country}, redirect:'manual', headers:{Origin:'https://intronglobal.co.kr'}};
+      const root = await runtime.dispatchFetch('http://localhost/?from=test', options);
+      assert.equal(root.status, 302);
+      assert.equal(root.headers.get('Location'), '/' + locale + '/?from=test');
+      const api = await runtime.dispatchFetch('http://localhost/api/language', options);
+      assert.equal(api.headers.get('Access-Control-Allow-Origin'), options.headers.Origin);
+      assert.deepEqual(await api.json(), { locale });
+    }
+  } finally {
+    await runtime.dispose();
+  }
+});
+
+test('실제 Workers 실행 환경에서 길이 헤더 없는 과대 문의 본문을 거절한다', async () => {
+  const runtime = siteRuntime('contact-body-runtime-check');
   try {
     const body = new ReadableStream({
       start(controller) {

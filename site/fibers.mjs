@@ -5,6 +5,19 @@ export const carbon = 'carbon-fiber-chopped-strands';
 // Dimensions, grades and terms are buyer requirements, not stock specifications.
 export const fibers = {
   [glass]: {
+    de: {
+      title: 'Geschnittene Glasfasern',
+      searchTitle: 'Geschnittene Glasfasern aus Südkorea',
+      intro: 'INTRON GLOBAL liefert geschnittene Glasfasern von Owens Corning Korea zur Verstärkung von technischen Kunststoffen und Verbundwerkstoffen.',
+      heading: 'Welche Glasfasern passen zu Ihrem Verfahren?',
+      facts: [
+        ['Kunststoff und Verfahren', 'Welchen Kunststoff verarbeiten Sie und mit welchem Verfahren? Falls Sie bereits geschnittene Glasfasern einsetzen, hilft uns die Typenbezeichnung oder das Datenblatt des bisherigen Produkts.'],
+        ['Schnittlänge und Durchmesser', 'Welche Schnittlänge (mm) und welchen Filamentdurchmesser (µm) benötigen Sie? Geben Sie bitte auch die zulässigen Toleranzen an, sofern Sie diese kennen.'],
+        ['Schlichte', 'Die Schlichte ist eine dünne Beschichtung auf den Glasfilamenten. Welche Schlichte ist vorgeschrieben oder mit welcher Kunststoffmatrix muss sie verträglich sein?']
+      ],
+      request: 'Angebot für Glasfasern anfordern',
+      other: 'Carbonfasern für Thermoplaste'
+    },
     en: {
       title: 'Glass Fiber Chopped Strands',
       searchTitle: 'Glass Fiber Chopped Strands Supplier in Korea',
@@ -33,6 +46,19 @@ export const fibers = {
     }
   },
   [carbon]: {
+    de: {
+      title: 'Geschnittene Carbonfasern',
+      searchTitle: 'Geschnittene Carbonfasern für Thermoplaste',
+      intro: 'Für die Compoundierung von Thermoplasten liefern wir geschnittene Carbonfasern aus Rovings von Toray Advanced Materials Korea.',
+      heading: 'Welche Carbonfasern eignen sich für Ihr Compound?',
+      facts: [
+        ['Thermoplastische Matrix', 'Welchen Thermoplast verarbeiten Sie? Nennen Sie uns möglichst die genaue Typenbezeichnung sowie etwaige Vorgaben zur Schlichte und zur Verarbeitungstemperatur.'],
+        ['Schnittlänge und Dosierung', 'Wie lang sollen die Fasern vor der Compoundierung sein (in mm)? Wie führen Sie die Fasern zu und welche Bündelgrößen kann Ihre Dosieranlage verarbeiten?'],
+        ['Anforderungen an das Bauteil', 'Für welches Bauteil ist das Compound vorgesehen? Welche Eigenschaften und welchen Faseranteil streben Sie an? Falls Sie ein Referenzmaterial verwenden, nennen Sie uns bitte die Typenbezeichnung.']
+      ],
+      request: 'Angebot für Carbonfasern anfordern',
+      other: 'Geschnittene Glasfasern'
+    },
     en: {
       title: 'Carbon Fiber Chopped Strands',
       searchTitle: 'Carbon Fiber Chopped Strands for Thermoplastics',
@@ -65,7 +91,9 @@ export const fibers = {
 export function fiberDetails(page, lang, copy) {
   const product = fibers[page][lang];
   const related = page === glass ? carbon : glass;
-  const terms = lang === 'en'
+  const terms = lang === 'de'
+    ? 'Bitte geben Sie die benötigte Menge, den Lieferort und den gewünschten Liefertermin an. Gerne beantworten wir Ihre Fragen zur Verpackung und zur Mindestbestellmenge. Auch das technische Datenblatt können Sie bei uns anfordern.'
+    : lang === 'en'
     ? 'For deliveries to the EU, the UK or other markets, include the quantity, destination and required delivery date. Ask us about packaging, minimum order quantity and the technical data sheet (TDS) for the grade you need.'
     : '국내 및 유럽연합(EU)·영국 등 해외 공급 문의 시 필요 수량과 납품 지역, 희망 납기를 알려주세요. 포장 단위, 최소 주문 수량, 해당 등급의 기술자료(TDS)도 함께 문의하실 수 있습니다.';
   return `<section class="sub-content about-page fiber-details">

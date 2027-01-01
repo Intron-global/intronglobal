@@ -233,6 +233,23 @@ async function handleApi(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/language' || url.pathname === '/' || url.pathname === '/index.html') {
+      // Use the country calculated at the edge. Never accept a client-supplied IP.
+      const locale = request.cf?.country === 'KR' ? 'en-kr' : 'en';
+      if (url.pathname === '/api/language') {
+        // The main site is hosted independently on GitHub Pages.
+        const result = ['GET', 'HEAD'].includes(request.method)
+          ? response(200, { locale })
+          : response(405, { ok: false, code: 'METHOD_NOT_ALLOWED' }, { Allow: 'GET, HEAD' });
+        return withCors(result, request, env);
+      }
+      if (request.method === 'GET' || request.method === 'HEAD') {
+        return new Response(null, {
+          status: 302,
+          headers: { Location: `/${locale}/${url.search}`, 'Cache-Control': 'private, no-store' }
+        });
+      }
+    }
     if (url.pathname !== '/api/contact') return env.ASSETS.fetch(request);
     return withCors(await handleApi(request, env), request, env);
   }

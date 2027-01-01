@@ -49,14 +49,14 @@ test('모든 게시 HTML에 리소스보다 앞선 CSP와 referrer 정책을 넣
   const pages = await htmlFiles(output);
   const scene = await readFile(path.join(output, 'intro-scene.js'), 'utf8');
   assert.match(scene, /three\.js authors/);
-  for (const lang of ['en', 'ko']) {
+  for (const lang of ['en', 'ko', 'de']) {
     const home = await readFile(path.join(output, lang, 'index.html'), 'utf8');
     assert.match(home, /data-scene-src="\.\.\/intro-scene\.js\?v=[0-9a-f]{12}"/);
     assert.doesNotMatch(home, /<script\s+src="[^"]*intro-scene\.js/);
     assert.match(home, /<script defer src="\.\.\/fiber-hero\.js\?v=[0-9a-f]{12}"/);
     assert.match(home, /href="\.\.\/fiber-hero\.css\?v=[0-9a-f]{12}"/);
     assert.match(home, /id="carbon-note">[^\n]+Toray Korea/);
-    assert.ok(home.includes(lang === 'ko' ? '유리섬유 촙드 스트랜드' : 'Glass fiber chopped strands'));
+    assert.ok(home.includes({ ko: '유리섬유 촙드 스트랜드', en: 'Glass fiber chopped strands', de: 'Geschnittene Glasfasern' }[lang]));
     assert.doesNotMatch(home, /\b(?:OCF|FTA)\b/i);
     assert.equal(home.match(/class="fiber-choice"/g)?.length, 2);
     const other = await readFile(path.join(output, lang, 'about.html'), 'utf8');
@@ -107,20 +107,23 @@ test('검색 주소, 언어별 제품 링크, 이미지, 사이트맵이 실제 
   const read = file => readFile(path.join(output, file), 'utf8');
   const origin = 'https://www.intronglobal.co.kr';
   const robots = await read('robots.txt');
-  for (const home of ['index.html', 'en/index.html', 'ko/index.html']) {
+  for (const home of ['index.html', 'en/index.html', 'ko/index.html', 'de/index.html', 'en-kr/index.html']) {
     assert.match(await read(home), /<meta name="google-site-verification" content="[\w-]+">/);
   }
   assert.ok(robots.includes('Sitemap: ' + origin + '/sitemap.xml'));
   assert.doesNotMatch(robots, /Disallow:\s*\//i);
   const xml = await read('sitemap.xml');
   const pages = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.equal(pages.length, 12);
+  assert.equal(pages.length, 18);
   const images = new Set([...xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m => m[1]));
   assert.equal(images.size, 4);
   const titles = new Set();
   const products = ['glass-fiber-chopped-strands.html', 'carbon-fiber-chopped-strands.html'];
-  for (const lang of ['ko', 'en']) {
+  for (const lang of ['ko', 'en', 'de']) {
     const home = await read(lang + '/index.html');
+    const privacy = await read(lang + '/privacy.html');
+    const other = { ko: 'en-kr', en: 'de', de: 'en' }[lang];
+    assert.ok(privacy.includes('href="../' + other + '/privacy.html"'));
     const materials = await read(lang + '/materials.html');
     for (const image of images) {
       assert.ok(image.startsWith(origin + '/assets/'));
@@ -134,8 +137,10 @@ test('검색 주소, 언어별 제품 링크, 이미지, 사이트맵이 실제 
       const html = await read(lang + '/' + (file || 'index.html'));
       assert.equal(html.match(/rel="canonical"/g)?.length, 1);
       assert.ok(html.includes('rel="canonical" href="' + href + '"'));
-      for (const code of ['ko', 'en', 'x-default']) {
-        const alternate = origin + '/' + (code === 'ko' ? 'ko' : 'en') + '/' + file;
+      assert.doesNotMatch(html, /entry\.js|undefined|\{\{/);
+      assert.ok(html.includes('class="language-toggle" href="../' + other + '/' + file + '"'));
+      for (const code of lang === 'ko' ? ['ko', 'en-kr'] : ['de', 'en', 'x-default']) {
+        const alternate = origin + '/' + (code === 'x-default' ? 'en' : code) + '/' + file;
         assert.ok(html.includes('hreflang="' + code + '" href="' + alternate + '"'));
       }
       assert.match(html, /<meta name="description" content="[^"]+">/);
@@ -153,6 +158,34 @@ test('검색 주소, 언어별 제품 링크, 이미지, 사이트맵이 실제 
   assert.equal(titles.size, pages.length);
   for (const file of ['materials.html', 'about.html', 'contact.html']) {
     assert.ok((await read(file)).includes('rel="canonical" href="' + origin + '/en/' + file + '"'));
+  }
+});
+
+test('영어 본문은 공유하고 모든 페이지의 언어 전환과 문의 안내는 국내·해외별로 유지한다', async context => {
+  const output = await buildFixture(context);
+  const read = (edition, file) => readFile(path.join(output, edition, file), 'utf8');
+  const files = await readdir(path.join(output, 'en'));
+  const routes = { 'en-kr': 'ko', ko: 'en-kr', en: 'de', de: 'en' };
+  for (const [edition, target] of Object.entries(routes)) {
+    const domestic = ['ko', 'en-kr'].includes(edition);
+    for (const file of files) {
+      const html = await read(edition, file);
+      const link = '../' + target + '/' + (file === 'index.html' ? '' : file);
+      assert.ok(html.includes('href="' + link + '" hreflang="' + target + '"'), edition + '/' + file);
+      assert.doesNotMatch(html, domestic ? /href="\.\.\/(en|de)\// : /href="\.\.\/(ko|en-kr)\//);
+      if (file === 'contact.html') assert.ok(html.includes('data-privacy-href="../' + edition + '/privacy.html"'));
+      if (file !== 'privacy.html') {
+        const toggle = html.match(/class="language-toggle"[^>]*>(.*?)<\/a>/)[1];
+        assert.equal(toggle.replace(/<[^>]+>/g, ''), domestic ? 'KR/EN' : 'EN/DE');
+        assert.equal(toggle.match(/class="active">([^<]+)/)[1], {ko:'KR','en-kr':'EN',en:'EN',de:'DE'}[edition]);
+      }
+      if (edition === 'en-kr') {
+        const bodyText = source => source.match(/<main\b[^>]*>([\s\S]+?)<\/main>/)[1]
+          .replace(/<nav>[^]*?<\/nav>/, '').replace(/<[^>]+>/g, '');
+        assert.match(html, /<html lang="en"/);
+        assert.equal(bodyText(html), bodyText(await read('en', file)));
+      }
+    }
   }
 });
 

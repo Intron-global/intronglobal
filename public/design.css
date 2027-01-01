@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
 
-/* Shared visual system for the Korean, English and legacy entry pages. */
+/* Shared visual system for the localized and legacy entry pages. */
 :root {
   --ink: #192d34;
   --blue: #336870;
@@ -18,8 +18,11 @@
 }
 
 body { font-size: var(--body-size); -webkit-font-smoothing: antialiased; }
-html:lang(en) { --font: 'Manrope', 'Helvetica Neue', Arial, sans-serif; }
+html:is(:lang(en), :lang(de)) { --font: 'Manrope', 'Helvetica Neue', Arial, sans-serif; }
 html { scroll-padding-top: 28px; }
+html:lang(de) { overflow-wrap: anywhere; hyphens: auto; }
+html:lang(de) .hero { hyphens: manual; }
+html:lang(de) .hero-copy { text-wrap: balance; }
 html:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
 ::selection { background: #c7e2e5; color: #17343d; }
 a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
@@ -72,7 +75,8 @@ img, svg { max-width: 100%; }
 .nav a:hover::after, .nav a[aria-current='page']::after { transform: scaleX(1); }
 .nav a[aria-current='page'] { color: var(--ink); }
 .header-actions { gap: 28px; margin-left: 26px; }
-.language-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; color: #69767d; font: 500 clamp(12px, .65vw, 16px) var(--font); }
+.language-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; color: #69767d; font: 500 clamp(12px, .65vw, 16px) var(--font); text-decoration: none; }
+.language-toggle:hover span:not(.active, :nth-child(2)) { text-decoration: underline; text-underline-offset: .25em; }
 .language-toggle span:nth-child(2) { color: #94a4a6; }
 @media (min-width: 1101px) {
   .nav a[href='contact.html'] { padding: 9px 16px; border: 1px solid #b7c6c6; border-radius: 3px; }
@@ -117,11 +121,11 @@ html:lang(ko) .eyebrow { letter-spacing: .055em; }
 }
 .hero h1 em { color: #c2d6d6; font-weight: 400; }
 /* The English introduction leads into the company name on a separate line. */
-html:lang(en) .hero h1 { font-size: clamp(34px, 3.3vw, 61px); font-weight: 450; letter-spacing: -.04em; line-height: 1.24; }
-html:lang(en) .hero h1 em { font-size: 1.6em; font-weight: 600; letter-spacing: -.052em; color: #e7f0ee; }
+html:is(:lang(en), :lang(de)) .hero h1 { font-size: clamp(34px, 3.3vw, 61px); font-weight: 450; letter-spacing: -.04em; line-height: 1.24; }
+html:is(:lang(en), :lang(de)) .hero h1 em { font-size: 1.6em; font-weight: 600; letter-spacing: -.052em; color: #e7f0ee; }
 html:lang(ko) .hero h1 { font-size: clamp(46px, 4.7vw, 90px); line-height: 1.18; letter-spacing: -.052em; }
 .hero-copy { max-width: 51ch; margin: 26px 0 30px; font-size: clamp(16px, 1.12vw, 20px); line-height: 1.8; color: #dfe7e7; text-wrap: pretty; }
-html:lang(en) .hero-copy { max-width: 54ch; }
+html:is(:lang(en), :lang(de)) .hero-copy { max-width: 54ch; }
 .hero-cta { gap: 28px; }
 .button {
   min-height: 50px;
@@ -405,9 +409,9 @@ html:lang(ko) .sub-hero h1 { line-height: 1.35; }
 .portfolio-card .eyebrow { font-size: 10px; letter-spacing: .08em; padding-right: 25px; }
 .portfolio-card h2 { max-width: 38ch; margin: 24px 0; font-size: clamp(23px, 1.6vw, 34px); font-weight: 500; line-height: 1.5; letter-spacing: -.035em; }
 .portfolio-card ul { max-width: 65ch; }
-.portfolio-card h2, html:lang(en) :is(.section-heading h2, .footer-top h2) { text-wrap: balance; }
+.portfolio-card h2, html:is(:lang(en), :lang(de)) :is(.section-heading h2, .footer-top h2) { text-wrap: balance; }
 html:lang(ko) .solution-summary { text-wrap: balance; }
-html:lang(en) :is(.portfolio-card li, .solution-card li, .heading-side) { text-wrap: pretty; }
+html:is(:lang(en), :lang(de)) :is(.portfolio-card li, .solution-card li, .heading-side) { text-wrap: pretty; }
 .portfolio-card li { font-size: var(--body-size); line-height: 1.8; }
 .sub-closing { padding: 55px 24px 95px; }
 .sub-closing .eyebrow { justify-content: center; }
@@ -525,8 +529,8 @@ html:lang(en) :is(.portfolio-card li, .solution-card li, .heading-side) { text-w
   .hero .hero-art { object-position: 62% center; }
   .hero-content { max-width: 100%; }
   .hero h1 { font-size: clamp(34px, 9vw, 50px); }
-  html:lang(en) .hero h1 { font-size: clamp(24px, 6.3vw, 36px); }
-  html:lang(en) .hero h1 em { font-size: clamp(30px, 9.8vw, 55px); }
+  html:is(:lang(en), :lang(de)) .hero h1 { font-size: clamp(24px, 6.3vw, 36px); }
+  html:is(:lang(en), :lang(de)) .hero h1 em { font-size: clamp(30px, 9.8vw, 55px); }
   html:lang(ko) .hero h1 { font-size: clamp(33px, 9.3vw, 49px); }
   .hero .eyebrow { font-size: 11px; letter-spacing: .045em; margin-bottom: 21px; }
   .hero-copy { font-size: 15px; margin: 24px 0 28px; line-height: 1.85; }
