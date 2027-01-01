@@ -21,14 +21,15 @@ export const fibers = {
     en: {
       title: 'Glass Fiber Chopped Strands',
       searchTitle: 'Glass Fiber 10µm – Chopped Strands from Korea',
-      intro: 'INTRON GLOBAL supplies glass fiber chopped strands from Owens Corning Korea for engineering plastics and composites. We offer a 10 µm filament diameter.',
-      heading: 'Which glass fibre grade fits your process?',
+      intro: 'INTRON GLOBAL supplies glass fiber chopped strands with a 10 µm filament diameter. Made by Owens Corning Korea, these strands reinforce engineering plastics and composites.',
+      heading: 'How to specify 10 micron glass fiber',
       facts: [
-        ['Resin and process', 'Tell us which resin you use and how you process it. If you already use chopped glass fibre, include the current grade or a reference data sheet.'],
-        ['10 µm filament diameter', 'A request for “10 micron glass fiber” specifies a filament diameter of 10 micrometers (10 microns). Please list the cut length separately in millimeters and include any required tolerances.'],
+        ['Resin and process', 'Tell us which resin you use and how you process it. If you already use chopped glass fiber, include the current grade or a reference data sheet.'],
+        ['10 µm filament diameter', 'When a specification reads “chopped strand 10 micron,” the 10 micrometers (10 microns) refer to the diameter of each glass filament. Specify the cut length separately in millimeters.'],
         ['Sizing', 'Sizing is the surface treatment on the glass filaments. Include any sizing designation or resin compatibility requirement from your material specification.']
       ],
-      request: 'Request a glass fiber quotation',
+      request: 'Request a quote for chopped strands',
+      quoteDetails: 'Use “Glass fiber chopped strands 10 micron” as the product name in your inquiry. Include the cut length, resin type, quantity, destination and delivery date. You can also request the technical data sheet, packaging details and minimum order quantity.',
       other: 'Carbon fiber for thermoplastics'
     },
     ko: {
@@ -101,7 +102,7 @@ export function fiberDetails(page, lang, copy) {
     <div class="fact-grid">${product.facts.map(([name, detail], index) =>
       `<article><span>0${index + 1}</span><h3>${name}</h3><p>${detail}</p></article>`).join('\n')}</div>
     <div class="about-statement"><p class="eyebrow">${copy.footerEyebrow}</p>
-      <h2>${product.request}</h2><p>${terms}</p>
+      <h2>${product.request}</h2><p>${product.quoteDetails ?? terms}</p>
       <a class="button button-primary" href="contact.html">${copy.footerButton}</a>
     </div>
     <nav class="fiber-links" aria-label="${copy.navSolutions}">
